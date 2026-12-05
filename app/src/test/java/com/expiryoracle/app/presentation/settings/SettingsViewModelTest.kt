@@ -25,13 +25,16 @@ class SettingsViewModelTest {
     val mainDispatcherRule = MainDispatcherRule()
 
     private class RecordingLocaleController(
-        private val events: MutableList<String>
+        private val events: MutableList<String>,
+        private val appliedLanguage: AppLanguage? = null
     ) : LocaleController {
         var lastApplied: AppLanguage? = null
         override fun applyLanguage(language: AppLanguage) {
             lastApplied = language
             events += "applyLanguage:${language.tag}"
         }
+
+        override fun currentAppliedLanguage(): AppLanguage? = appliedLanguage
     }
 
     private class FakeHapticsAvailability(override val hasVibrator: Boolean) : HapticsAvailability
@@ -109,5 +112,21 @@ class SettingsViewModelTest {
 
         viewModel.onHapticsToggled(false)
         assertFalse(viewModel.uiState.value.hapticsEnabled)
+    }
+
+    @Test
+    fun systemAppliedLocaleOverridesStoredLanguageInUiState() = runTest {
+        val repository = FakeSettingsRepository(UserSettings(language = AppLanguage.ENGLISH))
+        val viewModel = SettingsViewModel(
+            settingsRepository = repository,
+            localeController = RecordingLocaleController(
+                events = mutableListOf(),
+                appliedLanguage = AppLanguage.RUSSIAN
+            ),
+            hapticsAvailability = FakeHapticsAvailability(true)
+        )
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+        assertEquals(AppLanguage.RUSSIAN, viewModel.uiState.value.selectedLanguage)
     }
 }

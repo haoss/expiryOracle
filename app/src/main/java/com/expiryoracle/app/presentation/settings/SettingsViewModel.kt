@@ -32,8 +32,9 @@ class SettingsViewModel(
         settingsRepository.settingsFlow,
         pendingLanguageFlow
     ) { settings, pendingLanguage ->
+        val effectiveLanguage = localeController.currentAppliedLanguage() ?: settings.language
         SettingsUiState(
-            selectedLanguage = settings.language,
+            selectedLanguage = effectiveLanguage,
             pendingLanguage = pendingLanguage,
             hapticsEnabled = settings.hapticsEnabled,
             hapticsSupported = hapticsAvailability.hasVibrator

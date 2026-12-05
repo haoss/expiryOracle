@@ -6,12 +6,14 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -61,9 +63,18 @@ fun CircleOverlay(
     val currentOnMoveBy by rememberUpdatedState(onMoveBy)
     val currentOnResizeToRadius by rememberUpdatedState(onResizeToRadius)
 
+    var appeared by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { appeared = true }
+    val overlayAlpha by animateFloatAsState(
+        targetValue = if (appeared) 1f else 0f,
+        animationSpec = tween(durationMillis = 220),
+        label = "circle_appear"
+    )
+
     Canvas(
         modifier = modifier
             .fillMaxSize()
+            .alpha(overlayAlpha)
             .onSizeChanged { newSize ->
                 previewSize = newSize
                 if (newSize.width > 0 && newSize.height > 0) {

@@ -7,4 +7,5 @@ import com.expiryoracle.app.domain.settings.AppLanguage
  */
 interface LocaleController {
     fun applyLanguage(language: AppLanguage)
+    fun currentAppliedLanguage(): AppLanguage? = null
 }
