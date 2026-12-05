@@ -22,11 +22,33 @@
     <string name="action_confirm">Підтвердити</string>
     <string name="stage_stub_badge">КАРКАС ЕТАПУ 1</string>
 
-    <!-- Scanner stub -->
+    <!-- Scanner -->
     <string name="scanner_title">Модуль сканування</string>
-    <string name="scanner_stub_description">Прев’ю CameraX, інтерактивне коло (10–100 УО) та фіксація кадру будуть підключені на Етапі 2.</string>
-    <string name="scanner_open_outdated_stub">Перевірити екран галереї</string>
-    <string name="scanner_open_analysis_stub">Симулювати аналіз</string>
+    <string name="scanner_diameter_value">%1$d УО</string>
+    <string name="scanner_hint">Перетягніть коло за центр • Розмір — за край або кнопками + / −</string>
+    <string name="scanner_status_ready">ОПТИКА ГОТОВА</string>
+    <string name="scanner_status_initializing">ІНІЦІАЛІЗАЦІЯ ОПТИКИ…</string>
+    <string name="scanner_status_capturing">ФІКСАЦІЯ КАДРУ…</string>
+    <string name="scanner_cd_gallery">Відкрити галерею</string>
+    <string name="scanner_cd_shutter">Зробити знімок</string>
+    <string name="scanner_cd_increase">Збільшити діаметр</string>
+    <string name="scanner_cd_decrease">Зменшити діаметр</string>
+
+    <!-- Camera permission -->
+    <string name="camera_permission_title">Потрібен доступ до камери</string>
+    <string name="camera_permission_rationale">Камера потрібна для поточного сканування. Зображення обробляється на пристрої та не надсилається на сервер.</string>
+    <string name="camera_permission_denied">Для роботи діагностичного сканера потрібен дозвіл на камеру.</string>
+    <string name="camera_permission_grant">Дозволити камеру</string>
+    <string name="camera_permission_open_settings">Відкрити налаштування</string>
+
+    <!-- Camera errors -->
+    <string name="camera_error_title">Діагностична оптика недоступна</string>
+    <string name="camera_error_unavailable">Задня камера недоступна на цьому пристрої.</string>
+    <string name="camera_error_in_use">Камера зараз зайнята іншим застосунком.</string>
+    <string name="camera_error_unsupported">Пристрій не підтримує потрібний режим камери.</string>
+    <string name="camera_error_init_failed">Не вдалося запустити прев’ю камери. Спробуйте ще раз.</string>
+    <string name="camera_error_capture_failed">Не вдалося зафіксувати кадр. Повторіть спробу.</string>
+    <string name="action_retry">Повторити</string>
 
     <!-- Outdated image -->
     <string name="outdated_title">ВИЯВЛЕНО ЗАСТАРІЛЕ ЗОБРАЖЕННЯ</string>

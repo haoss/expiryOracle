@@ -16,6 +16,7 @@ import com.expiryoracle.app.presentation.home.HomeViewModel
 import com.expiryoracle.app.presentation.outdatedimage.OutdatedImageScreen
 import com.expiryoracle.app.presentation.result.ResultScreen
 import com.expiryoracle.app.presentation.scanner.ScannerScreen
+import com.expiryoracle.app.presentation.scanner.ScannerViewModel
 import com.expiryoracle.app.presentation.settings.SettingsScreen
 import com.expiryoracle.app.presentation.settings.SettingsViewModel
 
@@ -47,10 +48,22 @@ fun NavigationCoordinator(
         }
 
         composable(OracleRoutes.SCANNER) {
+            val factory = remember(appContainer) {
+                ViewModelFactory {
+                    ScannerViewModel(
+                        settingsRepository = appContainer.settingsRepository,
+                        privacyManager = appContainer.privacyManager
+                    )
+                }
+            }
+            val scannerViewModel: ScannerViewModel = viewModel(factory = factory)
             ScannerScreen(
+                viewModel = scannerViewModel,
+                cameraController = appContainer.cameraController,
+                hapticsController = appContainer.hapticsController,
                 onBack = { navController.popBackStack(OracleRoutes.HOME, inclusive = false) },
                 onOpenOutdatedImage = { navController.navigate(OracleRoutes.OUTDATED_IMAGE) },
-                onSimulateAnalysis = { navController.navigate(OracleRoutes.ANALYSIS) }
+                onProceedToAnalysis = { navController.navigate(OracleRoutes.ANALYSIS) }
             )
         }
 

@@ -22,11 +22,33 @@
     <string name="action_confirm">Confirm</string>
     <string name="stage_stub_badge">STAGE 1 SKELETON</string>
 
-    <!-- Scanner stub -->
+    <!-- Scanner -->
     <string name="scanner_title">Scanner Module</string>
-    <string name="scanner_stub_description">CameraX preview, interactive target circle (10–100 CU), and frame capture will be connected in Stage 2.</string>
-    <string name="scanner_open_outdated_stub">Test Outdated Image Notice</string>
-    <string name="scanner_open_analysis_stub">Simulate Analysis Flow</string>
+    <string name="scanner_diameter_value">%1$d CU</string>
+    <string name="scanner_hint">Drag inside circle to move • Drag edge or use + / − to resize</string>
+    <string name="scanner_status_ready">OPTICS READY</string>
+    <string name="scanner_status_initializing">INITIALIZING OPTICS…</string>
+    <string name="scanner_status_capturing">CAPTURING FRAME…</string>
+    <string name="scanner_cd_gallery">Open gallery</string>
+    <string name="scanner_cd_shutter">Capture scan</string>
+    <string name="scanner_cd_increase">Increase diameter</string>
+    <string name="scanner_cd_decrease">Decrease diameter</string>
+
+    <!-- Camera permission -->
+    <string name="camera_permission_title">Camera Access Required</string>
+    <string name="camera_permission_rationale">Camera is needed for the current scan. The image is processed on-device and is never sent to a server.</string>
+    <string name="camera_permission_denied">Camera permission is required to run the diagnostic scanner.</string>
+    <string name="camera_permission_grant">Allow Camera</string>
+    <string name="camera_permission_open_settings">Open Settings</string>
+
+    <!-- Camera errors -->
+    <string name="camera_error_title">Diagnostic Optics Unavailable</string>
+    <string name="camera_error_unavailable">No usable back camera was detected on this device.</string>
+    <string name="camera_error_in_use">The camera is currently in use by another application.</string>
+    <string name="camera_error_unsupported">This device does not support the required camera mode.</string>
+    <string name="camera_error_init_failed">Could not initialize the camera preview. Please try again.</string>
+    <string name="camera_error_capture_failed">Failed to capture the frame. Please try again.</string>
+    <string name="action_retry">Retry</string>
 
     <!-- Outdated image -->
     <string name="outdated_title">OUTDATED IMAGE DETECTED</string>

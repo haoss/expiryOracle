@@ -3,7 +3,9 @@ package com.expiryoracle.app.core.di
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.expiryoracle.app.core.camera.CameraController
 import com.expiryoracle.app.core.haptics.HapticsController
+import com.expiryoracle.app.core.privacy.PrivacyManager
 import com.expiryoracle.app.data.entitlement.FreeOnlyEntitlementRepository
 import com.expiryoracle.app.data.localization.AppCompatLocaleController
 import com.expiryoracle.app.data.preferences.DataStoreSettingsRepository
@@ -32,6 +34,14 @@ class AppContainer(context: Context) {
 
     val localeController: LocaleController by lazy {
         AppCompatLocaleController()
+    }
+
+    val privacyManager: PrivacyManager by lazy {
+        PrivacyManager()
+    }
+
+    val cameraController: CameraController by lazy {
+        CameraController(appContext, privacyManager)
     }
 
     // Stage 2 & 3 will add ScannerRepository and AnalysisEngine here.
