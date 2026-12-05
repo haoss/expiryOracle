@@ -22,7 +22,7 @@ class BitmapFrameAnalyzerTest {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         for (y in 0 until height) {
             for (x in 0 until width) {
-                val color = if ((x + y) % 2 == 0) Color.rgb(190, 190, 190) else Color.rgb(70, 70, 70)
+                val color = if ((x / 8 + y / 8) % 2 == 0) Color.rgb(190, 190, 190) else Color.rgb(70, 70, 70)
                 bitmap.setPixel(x, y, color)
             }
         }
