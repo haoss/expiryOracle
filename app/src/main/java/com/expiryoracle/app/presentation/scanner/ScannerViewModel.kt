@@ -19,6 +19,7 @@ data class ScannerUiState(
     val circle: CircleGeometry = CircleGeometry(),
     val isCameraReady: Boolean = false,
     val showCaptureFlash: Boolean = false,
+    val showUnstableSignalNotice: Boolean = false,
     val errorReason: CameraErrorReason? = null,
     val permissionPermanentlyDenied: Boolean = false,
     val hapticsEnabled: Boolean = true
@@ -163,10 +164,23 @@ class ScannerViewModel(
         internalState.update {
             it.copy(
                 scannerState = ScannerState.CAPTURE_IN_PROGRESS,
-                showCaptureFlash = true
+                showCaptureFlash = true,
+                showUnstableSignalNotice = false
             )
         }
         return true
+    }
+
+    fun onUnstableSignalReturned() {
+        internalState.update {
+            it.copy(showUnstableSignalNotice = true)
+        }
+    }
+
+    fun dismissUnstableSignalNotice() {
+        internalState.update {
+            it.copy(showUnstableSignalNotice = false)
+        }
     }
 
     fun onCaptureSucceeded(): Boolean {

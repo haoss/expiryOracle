@@ -48,6 +48,7 @@
     <string name="camera_error_unsupported">This device does not support the required camera mode.</string>
     <string name="camera_error_init_failed">Could not initialize the camera preview. Please try again.</string>
     <string name="camera_error_capture_failed">Failed to capture the frame. Please try again.</string>
+    <string name="scanner_unstable_signal">Signal is not stable enough. Please repeat the scan.</string>
     <string name="action_retry">Retry</string>
 
     <!-- Outdated image -->
@@ -57,16 +58,74 @@
     <string name="outdated_open_camera">OPEN CAMERA</string>
     <string name="outdated_back_to_scanner">BACK TO SCANNER</string>
 
-    <!-- Analysis stub -->
+    <!-- Analysis -->
     <string name="analysis_title">Processing Telemetry</string>
-    <string name="analysis_stub_description">5–8 second pseudo-scientific diagnostic sequence will be implemented in Stage 3.</string>
-    <string name="analysis_open_result_stub">Proceed to Result</string>
+    <string name="analysis_subtitle">Do not disturb the temporal continuum…</string>
+    <string name="analysis_stage_1">Initializing diagnostic module…</string>
+    <string name="analysis_stage_2">Verifying signal quality…</string>
+    <string name="analysis_stage_3">Analyzing geometric parameters…</string>
+    <string name="analysis_stage_4">Calculating Life Potential Index…</string>
+    <string name="analysis_stage_5">Synchronizing temporal continuum…</string>
+    <string name="analysis_stage_6">Generating final report…</string>
+    <string name="analysis_cancel_title">Abort Diagnostic Scan?</string>
+    <string name="analysis_cancel_message">Returning to the scanner will discard the current telemetry sequence.</string>
+    <string name="analysis_cancel_confirm">Abort Scan</string>
 
-    <!-- Result stub -->
+    <!-- Result -->
     <string name="result_title">Diagnostic Report</string>
-    <string name="result_stub_description">Fictional forecast, Life Potential Index, absurd conclusion, and text share sheet will be implemented in Stage 3.</string>
+    <string name="result_module_header">EXPIRY ORACLE // DIAGNOSTIC SUMMARY</string>
+    <string name="result_life_potential_index">Life Potential Index: %1$d</string>
+    <string name="result_explanation_label">PSEUDO-SCIENTIFIC EXPLANATION</string>
+    <string name="result_conclusion_label">ORACLE CONCLUSION</string>
+    <string name="result_disclaimer_banner">Fictional entertainment simulation result. Not a medical prediction or health assessment.</string>
+    <string name="result_share">Share Result</string>
+    <string name="result_share_chooser_title">Share Diagnostic Report</string>
+    <string name="result_share_disclaimer">For entertainment only. Not a medical prediction.</string>
     <string name="result_scan_again">Scan Again</string>
     <string name="result_back_home">Back to Home</string>
+
+    <plurals name="result_years_value">
+        <item quantity="one">%1$d year</item>
+        <item quantity="other">%1$d years</item>
+    </plurals>
+
+    <string-array name="result_explanations">
+        <item>Ambient photon refraction inside the target circle indicates suspiciously stubborn cosmic persistence.</item>
+        <item>Temporal inertia sensors detected a mild surplus of unspent Monday motivation.</item>
+        <item>Geometric symmetry calibration suggests your timeline is currently running on backup batteries.</item>
+        <item>Quantum optimism resonance exceeded the standard calibration threshold by 14.2%.</item>
+        <item>Spectral contrast analysis confirms an unexpectedly stable aura of mild sarcasm.</item>
+        <item>Sub-pixel entropy readings point to an unresolved backlog of snacks and late-night ideas.</item>
+        <item>Chronometric drift around the selected radius remains within comedic tolerance.</item>
+        <item>Diagnostic optics registered a rare alignment between curiosity and questionable decisions.</item>
+        <item>Background luminance harmonics reveal a high resistance to boring meetings.</item>
+        <item>The Dynamic Biometric Synchronization Protocol classifies this frame as delightfully unpredictable.</item>
+        <item>Entropy density inside the target zone suggests your warranty was quietly extended.</item>
+        <item>Phase-locked telemetry detected three decades of deferred naps waiting to be claimed.</item>
+        <item>Optical sharpness metrics indicate your timeline refuses to buffer properly.</item>
+        <item>Micro-contrast fluctuations point to an above-average supply of chaotic good energy.</item>
+        <item>Harmonic grid alignment shows zero signs of slowing down before the next coffee.</item>
+        <item>Telemetry buffer analysis detected an unauthorized surplus of dramatic plot twists.</item>
+    </string-array>
+
+    <string-array name="result_conclusions">
+        <item>Cosmic paperwork suggests you are not done yet. Continue existing in standard mode.</item>
+        <item>Life Potential exceeds recommended optimism limits. Hydration and snacks are advised.</item>
+        <item>Forecast looks suspiciously bright. Avoid reading the terms and conditions of the universe.</item>
+        <item>Your temporal warranty has been renewed automatically. Keep doing whatever confused the sensor.</item>
+        <item>Module recommends maintaining your current level of nonsense for optimal longevity.</item>
+        <item>Projected timeline remains open-ended. Please postpone any dramatic existential crises.</item>
+        <item>Oracle verdict: unexpectedly durable. Suitable for prolonged exposure to weekends.</item>
+        <item>All systems nominal. Consider celebrating with something mildly irresponsible.</item>
+        <item>Your expiry date appears to be written in erasable ink. Carry on.</item>
+        <item>Diagnostic conclusion: too stubborn to expire on schedule.</item>
+        <item>The continuum approves of your current trajectory. No firmware updates required.</item>
+        <item>Status: thriving against all statistical odds and several alarm clocks.</item>
+        <item>Recommended action: smile mysteriously and let people wonder what the scanner said.</item>
+        <item>Telemetry indicates plenty of chapters left. Try not to skip the good ones.</item>
+        <item>Final assessment: certified fresh for the foreseeable future.</item>
+        <item>Oracle note: your expiration timer is currently stuck on snooze.</item>
+    </string-array>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>

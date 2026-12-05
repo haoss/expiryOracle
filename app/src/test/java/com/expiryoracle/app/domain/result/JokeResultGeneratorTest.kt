@@ -1,0 +1,53 @@
+package com.expiryoracle.app.domain.result
+
+import com.expiryoracle.app.domain.analysis.FrameMetrics
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class JokeResultGeneratorTest {
+
+    private val sampleMetrics = FrameMetrics(
+        frameWidth = 1080,
+        frameHeight = 1920,
+        circleDiameterCu = 42,
+        circleAreaRatio = 0.22f,
+        meanBrightness = 0.51f,
+        contrast = 0.18f,
+        sharpness = 0.015f,
+        qualityIndex = 78
+    )
+
+    @Test
+    fun generateIsDeterministicForSameInputs() {
+        val first = JokeResultGenerator.generate(sampleMetrics, variantCount = 16, sessionSalt = 7)
+        val second = JokeResultGenerator.generate(sampleMetrics, variantCount = 16, sessionSalt = 7)
+        assertEquals(first, second)
+    }
+
+    @Test
+    fun generateProducesValuesWithinSafeHumorousBounds() {
+        for (diameter in 10..100 step 5) {
+            val result = JokeResultGenerator.generate(
+                metrics = sampleMetrics.copy(circleDiameterCu = diameter),
+                variantCount = 16,
+                sessionSalt = diameter
+            )
+            assertTrue(result.predictedYears in JokeResultGenerator.MIN_YEARS..JokeResultGenerator.MAX_YEARS)
+            assertTrue(result.lifePotentialIndex in JokeResultGenerator.MIN_INDEX..JokeResultGenerator.MAX_INDEX)
+            assertTrue(result.jokeVariantIndex in 0 until 16)
+        }
+    }
+
+    @Test
+    fun generateHandlesExtremeNegativeSaltWithoutOverflow() {
+        val result = JokeResultGenerator.generate(
+            metrics = sampleMetrics,
+            variantCount = 16,
+            sessionSalt = Int.MIN_VALUE
+        )
+        assertTrue(result.predictedYears in JokeResultGenerator.MIN_YEARS..JokeResultGenerator.MAX_YEARS)
+        assertTrue(result.lifePotentialIndex in JokeResultGenerator.MIN_INDEX..JokeResultGenerator.MAX_INDEX)
+        assertTrue(result.jokeVariantIndex in 0 until 16)
+    }
+}

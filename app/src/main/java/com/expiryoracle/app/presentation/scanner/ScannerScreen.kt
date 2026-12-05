@@ -88,6 +88,7 @@ fun ScannerScreen(
     viewModel: ScannerViewModel,
     cameraController: CameraController,
     hapticsController: HapticsController,
+    hasUnstableSignalNotice: () -> Boolean = { false },
     onBack: () -> Unit,
     onOpenOutdatedImage: () -> Unit,
     onProceedToAnalysis: () -> Unit
@@ -126,6 +127,9 @@ fun ScannerScreen(
     LaunchedEffect(Unit) {
         val granted = CameraPermissionManager.isCameraPermissionGranted(context)
         viewModel.onPermissionEvaluated(granted)
+        if (hasUnstableSignalNotice()) {
+            viewModel.onUnstableSignalReturned()
+        }
     }
 
     DisposableEffect(lifecycleOwner) {
@@ -203,6 +207,7 @@ fun ScannerScreen(
                     viewModel.onOpenOutdatedImage()
                     onOpenOutdatedImage()
                 },
+                onDismissUnstableNotice = viewModel::dismissUnstableSignalNotice,
                 onBack = handleBack,
                 onCameraReady = viewModel::onCameraReady,
                 onCameraError = viewModel::onCameraError
@@ -264,6 +269,7 @@ private fun ActiveCameraContent(
     onDecrement: () -> Unit,
     onShutterClick: () -> Unit,
     onGalleryClick: () -> Unit,
+    onDismissUnstableNotice: () -> Unit,
     onBack: () -> Unit,
     onCameraReady: () -> Unit,
     onCameraError: (CameraErrorReason) -> Unit
@@ -300,6 +306,27 @@ private fun ActiveCameraContent(
             onResizeToRadius = onResizeCircle,
             modifier = Modifier.fillMaxSize()
         )
+
+        if (uiState.showUnstableSignalNotice) {
+            Surface(
+                onClick = onDismissUnstableNotice,
+                shape = RoundedCornerShape(10.dp),
+                color = OracleSurface.copy(alpha = 0.94f),
+                border = BorderStroke(1.dp, OracleAmber),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .safeDrawingPadding()
+                    .padding(top = 68.dp, start = 20.dp, end = 20.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.scanner_unstable_signal),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = OracleAmber,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                )
+            }
+        }
 
         AnimatedVisibility(
             visible = uiState.showCaptureFlash,

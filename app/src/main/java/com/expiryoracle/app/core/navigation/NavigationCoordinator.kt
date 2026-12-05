@@ -1,16 +1,21 @@
 package com.expiryoracle.app.core.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.stringArrayResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.expiryoracle.app.R
 import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
+import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
 import com.expiryoracle.app.presentation.home.HomeScreen
 import com.expiryoracle.app.presentation.home.HomeViewModel
 import com.expiryoracle.app.presentation.outdatedimage.OutdatedImageScreen
@@ -61,6 +66,7 @@ fun NavigationCoordinator(
                 viewModel = scannerViewModel,
                 cameraController = appContainer.cameraController,
                 hapticsController = appContainer.hapticsController,
+                hasUnstableSignalNotice = { appContainer.scanSessionHolder.consumeUnstableSignalNotice() },
                 onBack = { navController.popBackStack(OracleRoutes.HOME, inclusive = false) },
                 onOpenOutdatedImage = { navController.navigate(OracleRoutes.OUTDATED_IMAGE) },
                 onProceedToAnalysis = { navController.navigate(OracleRoutes.ANALYSIS) }
@@ -79,7 +85,22 @@ fun NavigationCoordinator(
         }
 
         composable(OracleRoutes.ANALYSIS) {
+            val variantCount = stringArrayResource(R.array.result_explanations).size
+            val factory = remember(appContainer, variantCount) {
+                ViewModelFactory {
+                    AnalysisViewModel(
+                        frameAnalyzer = appContainer.frameAnalyzer,
+                        privacyManager = appContainer.privacyManager,
+                        scanSessionHolder = appContainer.scanSessionHolder,
+                        settingsRepository = appContainer.settingsRepository,
+                        variantCount = variantCount
+                    )
+                }
+            }
+            val analysisViewModel: AnalysisViewModel = viewModel(factory = factory)
             AnalysisScreen(
+                viewModel = analysisViewModel,
+                hapticsController = appContainer.hapticsController,
                 onBackToScanner = {
                     navController.popBackStack(OracleRoutes.SCANNER, inclusive = false)
                 },
@@ -92,13 +113,17 @@ fun NavigationCoordinator(
         }
 
         composable(OracleRoutes.RESULT) {
+            val activeResult by appContainer.scanSessionHolder.activeResult.collectAsStateWithLifecycle()
             ResultScreen(
+                scanResult = activeResult,
                 onScanAgain = {
+                    appContainer.scanSessionHolder.clearResult()
                     navController.navigate(OracleRoutes.SCANNER) {
                         popUpTo(OracleRoutes.HOME) { inclusive = false }
                     }
                 },
                 onBackHome = {
+                    appContainer.scanSessionHolder.clearResult()
                     navController.popBackStack(OracleRoutes.HOME, inclusive = false)
                 }
             )
@@ -119,6 +144,8 @@ fun NavigationCoordinator(
                 viewModel = settingsViewModel,
                 onBack = { navController.popBackStack() },
                 onSessionReset = {
+                    appContainer.scanSessionHolder.clearResult()
+                    appContainer.privacyManager.clearActivePayload()
                     navController.navigate(OracleRoutes.HOME) {
                         popUpTo(OracleRoutes.HOME) { inclusive = true }
                     }
