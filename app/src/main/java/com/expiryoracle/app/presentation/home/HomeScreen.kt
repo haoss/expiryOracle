@@ -2,10 +2,8 @@ package com.expiryoracle.app.presentation.home
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -17,10 +15,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.expiryoracle.app.R
 import com.expiryoracle.app.presentation.components.DiagnosticBadge
@@ -79,7 +77,7 @@ fun HomeScreen(
             DiagnosticPrimaryButton(
                 text = stringResource(R.string.home_start_diagnostics),
                 onClick = { viewModel.onStartDiagnosticsClicked(onStartDiagnostics) },
-                enabled = uiState.isScanUnlocked
+                enabled = uiState.isLoaded && uiState.isScanUnlocked
             )
 
             DiagnosticOutlinedButton(
@@ -87,27 +85,24 @@ fun HomeScreen(
                 onClick = onOpenAbout
             )
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                DiagnosticOutlinedButton(
-                    text = stringResource(R.string.home_settings),
-                    onClick = onOpenSettings,
-                    modifier = Modifier.weight(1f)
-                )
-                DiagnosticOutlinedButton(
-                    text = stringResource(R.string.home_about_privacy),
-                    onClick = onOpenAbout,
-                    modifier = Modifier.weight(1f)
-                )
-            }
+            DiagnosticOutlinedButton(
+                text = stringResource(R.string.home_settings),
+                onClick = onOpenSettings
+            )
+
+            DiagnosticOutlinedButton(
+                text = stringResource(R.string.home_about_privacy),
+                onClick = onOpenAbout
+            )
         }
 
         if (uiState.showDisclaimerDialog) {
             AlertDialog(
                 onDismissRequest = {},
+                properties = DialogProperties(
+                    dismissOnBackPress = false,
+                    dismissOnClickOutside = false
+                ),
                 containerColor = OracleSurfaceElevated,
                 title = {
                     Text(

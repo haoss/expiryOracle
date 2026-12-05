@@ -5,8 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.expiryoracle.app.core.haptics.HapticsController
 import com.expiryoracle.app.data.entitlement.FreeOnlyEntitlementRepository
+import com.expiryoracle.app.data.localization.AppCompatLocaleController
 import com.expiryoracle.app.data.preferences.DataStoreSettingsRepository
 import com.expiryoracle.app.domain.entitlement.EntitlementRepository
+import com.expiryoracle.app.domain.localization.LocaleController
 import com.expiryoracle.app.domain.settings.SettingsRepository
 
 /**
@@ -26,6 +28,10 @@ class AppContainer(context: Context) {
 
     val hapticsController: HapticsController by lazy {
         HapticsController(appContext)
+    }
+
+    val localeController: LocaleController by lazy {
+        AppCompatLocaleController()
     }
 
     // Stage 2 & 3 will add ScannerRepository and AnalysisEngine here.

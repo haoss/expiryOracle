@@ -7,13 +7,17 @@ import android.os.VibratorManager
 import android.view.HapticFeedbackConstants
 import android.view.View
 
+interface HapticsAvailability {
+    val hasVibrator: Boolean
+}
+
 /**
  * Lightweight tactile feedback helper using standard Android View haptic APIs.
  * Does not require android.permission.VIBRATE and produces no sound.
  */
-class HapticsController(context: Context) {
+class HapticsController(context: Context) : HapticsAvailability {
 
-    val hasVibrator: Boolean = resolveHasVibrator(context)
+    override val hasVibrator: Boolean = resolveHasVibrator(context)
 
     fun performStepTick(view: View, enabled: Boolean) {
         if (!enabled || !hasVibrator) return

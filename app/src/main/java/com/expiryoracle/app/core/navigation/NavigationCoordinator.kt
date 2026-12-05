@@ -1,6 +1,7 @@
 package com.expiryoracle.app.core.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -28,14 +29,15 @@ fun NavigationCoordinator(
         startDestination = OracleRoutes.HOME
     ) {
         composable(OracleRoutes.HOME) {
-            val homeViewModel: HomeViewModel = viewModel(
-                factory = ViewModelFactory {
+            val factory = remember(appContainer) {
+                ViewModelFactory {
                     HomeViewModel(
                         settingsRepository = appContainer.settingsRepository,
                         entitlementRepository = appContainer.entitlementRepository
                     )
                 }
-            )
+            }
+            val homeViewModel: HomeViewModel = viewModel(factory = factory)
             HomeScreen(
                 viewModel = homeViewModel,
                 onStartDiagnostics = { navController.navigate(OracleRoutes.SCANNER) },
@@ -90,14 +92,16 @@ fun NavigationCoordinator(
         }
 
         composable(OracleRoutes.SETTINGS) {
-            val settingsViewModel: SettingsViewModel = viewModel(
-                factory = ViewModelFactory {
+            val factory = remember(appContainer) {
+                ViewModelFactory {
                     SettingsViewModel(
                         settingsRepository = appContainer.settingsRepository,
-                        hapticsController = appContainer.hapticsController
+                        localeController = appContainer.localeController,
+                        hapticsAvailability = appContainer.hapticsController
                     )
                 }
-            )
+            }
+            val settingsViewModel: SettingsViewModel = viewModel(factory = factory)
             SettingsScreen(
                 viewModel = settingsViewModel,
                 onBack = { navController.popBackStack() },

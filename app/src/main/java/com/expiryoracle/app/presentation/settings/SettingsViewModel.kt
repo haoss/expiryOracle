@@ -2,8 +2,8 @@ package com.expiryoracle.app.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.expiryoracle.app.core.haptics.HapticsController
-import com.expiryoracle.app.data.localization.LocaleManager
+import com.expiryoracle.app.core.haptics.HapticsAvailability
+import com.expiryoracle.app.domain.localization.LocaleController
 import com.expiryoracle.app.domain.settings.AppLanguage
 import com.expiryoracle.app.domain.settings.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,7 +22,8 @@ data class SettingsUiState(
 
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
-    hapticsController: HapticsController
+    private val localeController: LocaleController,
+    hapticsAvailability: HapticsAvailability
 ) : ViewModel() {
 
     private val pendingLanguageFlow = MutableStateFlow<AppLanguage?>(null)
@@ -35,12 +36,12 @@ class SettingsViewModel(
             selectedLanguage = settings.language,
             pendingLanguage = pendingLanguage,
             hapticsEnabled = settings.hapticsEnabled,
-            hapticsSupported = hapticsController.hasVibrator
+            hapticsSupported = hapticsAvailability.hasVibrator
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5_000),
-        initialValue = SettingsUiState(hapticsSupported = hapticsController.hasVibrator)
+        initialValue = SettingsUiState(hapticsSupported = hapticsAvailability.hasVibrator)
     )
 
     fun onLanguageSelected(language: AppLanguage) {
@@ -58,8 +59,8 @@ class SettingsViewModel(
         pendingLanguageFlow.value = null
         viewModelScope.launch {
             settingsRepository.setLanguage(targetLanguage)
-            LocaleManager.applyLanguage(targetLanguage)
             onSessionReset()
+            localeController.applyLanguage(targetLanguage)
         }
     }
 

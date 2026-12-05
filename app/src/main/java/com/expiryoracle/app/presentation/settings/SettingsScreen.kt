@@ -1,6 +1,5 @@
 package com.expiryoracle.app.presentation.settings
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.expiryoracle.app.R
@@ -65,21 +67,23 @@ fun SettingsScreen(
                     color = OracleTeal
                 )
 
-                LanguageRow(
-                    label = stringResource(R.string.settings_language_en),
-                    selected = uiState.selectedLanguage == AppLanguage.ENGLISH,
-                    onClick = { viewModel.onLanguageSelected(AppLanguage.ENGLISH) }
-                )
-                LanguageRow(
-                    label = stringResource(R.string.settings_language_ru),
-                    selected = uiState.selectedLanguage == AppLanguage.RUSSIAN,
-                    onClick = { viewModel.onLanguageSelected(AppLanguage.RUSSIAN) }
-                )
-                LanguageRow(
-                    label = stringResource(R.string.settings_language_uk),
-                    selected = uiState.selectedLanguage == AppLanguage.UKRAINIAN,
-                    onClick = { viewModel.onLanguageSelected(AppLanguage.UKRAINIAN) }
-                )
+                Column(modifier = Modifier.selectableGroup()) {
+                    LanguageRow(
+                        label = stringResource(R.string.settings_language_en),
+                        selected = uiState.selectedLanguage == AppLanguage.ENGLISH,
+                        onClick = { viewModel.onLanguageSelected(AppLanguage.ENGLISH) }
+                    )
+                    LanguageRow(
+                        label = stringResource(R.string.settings_language_ru),
+                        selected = uiState.selectedLanguage == AppLanguage.RUSSIAN,
+                        onClick = { viewModel.onLanguageSelected(AppLanguage.RUSSIAN) }
+                    )
+                    LanguageRow(
+                        label = stringResource(R.string.settings_language_uk),
+                        selected = uiState.selectedLanguage == AppLanguage.UKRAINIAN,
+                        onClick = { viewModel.onLanguageSelected(AppLanguage.UKRAINIAN) }
+                    )
+                }
             }
 
             DiagnosticPanel {
@@ -170,8 +174,12 @@ private fun LanguageRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 6.dp),
+            .selectable(
+                selected = selected,
+                onClick = onClick,
+                role = Role.RadioButton
+            )
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -182,7 +190,7 @@ private fun LanguageRow(
         )
         RadioButton(
             selected = selected,
-            onClick = onClick,
+            onClick = null,
             colors = RadioButtonDefaults.colors(selectedColor = OracleTeal)
         )
     }

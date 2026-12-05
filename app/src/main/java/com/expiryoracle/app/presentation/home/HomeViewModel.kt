@@ -13,7 +13,8 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class HomeUiState(
-    val disclaimerAccepted: Boolean = true,
+    val isLoaded: Boolean = false,
+    val disclaimerAccepted: Boolean = false,
     val showDisclaimerDialog: Boolean = false,
     val isScanUnlocked: Boolean = true
 )
@@ -31,6 +32,7 @@ class HomeViewModel(
         manualDialogVisible
     ) { settings, showDialog ->
         HomeUiState(
+            isLoaded = true,
             disclaimerAccepted = settings.disclaimerAccepted,
             showDisclaimerDialog = !settings.disclaimerAccepted || showDialog,
             isScanUnlocked = entitlementRepository.isFeatureAvailable(FeatureId.BASE_DIAGNOSTIC_SCAN)
@@ -42,7 +44,9 @@ class HomeViewModel(
     )
 
     fun onStartDiagnosticsClicked(onProceedToScanner: () -> Unit) {
-        if (uiState.value.disclaimerAccepted) {
+        val state = uiState.value
+        if (!state.isLoaded) return
+        if (state.disclaimerAccepted) {
             onProceedToScanner()
         } else {
             pendingNavigationToScanner.value = true
