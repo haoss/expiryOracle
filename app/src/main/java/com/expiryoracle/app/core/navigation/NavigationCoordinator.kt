@@ -1,0 +1,118 @@
+package com.expiryoracle.app.core.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.expiryoracle.app.core.di.AppContainer
+import com.expiryoracle.app.core.di.ViewModelFactory
+import com.expiryoracle.app.presentation.about.AboutScreen
+import com.expiryoracle.app.presentation.analysis.AnalysisScreen
+import com.expiryoracle.app.presentation.home.HomeScreen
+import com.expiryoracle.app.presentation.home.HomeViewModel
+import com.expiryoracle.app.presentation.outdatedimage.OutdatedImageScreen
+import com.expiryoracle.app.presentation.result.ResultScreen
+import com.expiryoracle.app.presentation.scanner.ScannerScreen
+import com.expiryoracle.app.presentation.settings.SettingsScreen
+import com.expiryoracle.app.presentation.settings.SettingsViewModel
+
+@Composable
+fun NavigationCoordinator(
+    appContainer: AppContainer,
+    navController: NavHostController = rememberNavController()
+) {
+    NavHost(
+        navController = navController,
+        startDestination = OracleRoutes.HOME
+    ) {
+        composable(OracleRoutes.HOME) {
+            val homeViewModel: HomeViewModel = viewModel(
+                factory = ViewModelFactory {
+                    HomeViewModel(
+                        settingsRepository = appContainer.settingsRepository,
+                        entitlementRepository = appContainer.entitlementRepository
+                    )
+                }
+            )
+            HomeScreen(
+                viewModel = homeViewModel,
+                onStartDiagnostics = { navController.navigate(OracleRoutes.SCANNER) },
+                onOpenSettings = { navController.navigate(OracleRoutes.SETTINGS) },
+                onOpenAbout = { navController.navigate(OracleRoutes.ABOUT) }
+            )
+        }
+
+        composable(OracleRoutes.SCANNER) {
+            ScannerScreen(
+                onBack = { navController.popBackStack(OracleRoutes.HOME, inclusive = false) },
+                onOpenOutdatedImage = { navController.navigate(OracleRoutes.OUTDATED_IMAGE) },
+                onSimulateAnalysis = { navController.navigate(OracleRoutes.ANALYSIS) }
+            )
+        }
+
+        composable(OracleRoutes.OUTDATED_IMAGE) {
+            OutdatedImageScreen(
+                onOpenCamera = {
+                    navController.popBackStack(OracleRoutes.SCANNER, inclusive = false)
+                },
+                onBackToScanner = {
+                    navController.popBackStack(OracleRoutes.SCANNER, inclusive = false)
+                }
+            )
+        }
+
+        composable(OracleRoutes.ANALYSIS) {
+            AnalysisScreen(
+                onBackToScanner = {
+                    navController.popBackStack(OracleRoutes.SCANNER, inclusive = false)
+                },
+                onProceedToResult = {
+                    navController.navigate(OracleRoutes.RESULT) {
+                        popUpTo(OracleRoutes.ANALYSIS) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(OracleRoutes.RESULT) {
+            ResultScreen(
+                onScanAgain = {
+                    navController.navigate(OracleRoutes.SCANNER) {
+                        popUpTo(OracleRoutes.HOME) { inclusive = false }
+                    }
+                },
+                onBackHome = {
+                    navController.popBackStack(OracleRoutes.HOME, inclusive = false)
+                }
+            )
+        }
+
+        composable(OracleRoutes.SETTINGS) {
+            val settingsViewModel: SettingsViewModel = viewModel(
+                factory = ViewModelFactory {
+                    SettingsViewModel(
+                        settingsRepository = appContainer.settingsRepository,
+                        hapticsController = appContainer.hapticsController
+                    )
+                }
+            )
+            SettingsScreen(
+                viewModel = settingsViewModel,
+                onBack = { navController.popBackStack() },
+                onSessionReset = {
+                    navController.navigate(OracleRoutes.HOME) {
+                        popUpTo(OracleRoutes.HOME) { inclusive = true }
+                    }
+                }
+            )
+        }
+
+        composable(OracleRoutes.ABOUT) {
+            AboutScreen(
+                onBack = { navController.popBackStack() }
+            )
+        }
+    }
+}

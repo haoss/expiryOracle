@@ -1,0 +1,44 @@
+package com.expiryoracle.app.core.di
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import com.expiryoracle.app.core.haptics.HapticsController
+import com.expiryoracle.app.data.entitlement.FreeOnlyEntitlementRepository
+import com.expiryoracle.app.data.preferences.DataStoreSettingsRepository
+import com.expiryoracle.app.domain.entitlement.EntitlementRepository
+import com.expiryoracle.app.domain.settings.SettingsRepository
+
+/**
+ * Manual dependency container created once in [com.expiryoracle.app.ExpiryOracleApplication].
+ * Keeps dependencies explicit without Hilt/Koin overhead or a global Service Locator.
+ */
+class AppContainer(context: Context) {
+    private val appContext = context.applicationContext
+
+    val settingsRepository: SettingsRepository by lazy {
+        DataStoreSettingsRepository(appContext)
+    }
+
+    val entitlementRepository: EntitlementRepository by lazy {
+        FreeOnlyEntitlementRepository()
+    }
+
+    val hapticsController: HapticsController by lazy {
+        HapticsController(appContext)
+    }
+
+    // Stage 2 & 3 will add ScannerRepository and AnalysisEngine here.
+}
+
+/**
+ * Simple factory helper for creating ViewModels with explicit constructor dependencies.
+ */
+class ViewModelFactory<T : ViewModel>(
+    private val creator: () -> T
+) : ViewModelProvider.Factory {
+    @Suppress("UNCHECKED_CAST")
+    override fun <VM : ViewModel> create(modelClass: Class<VM>): VM {
+        return creator() as VM
+    }
+}

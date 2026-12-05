@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Expiry Oracle</string>
+    <string name="app_subtitle">A satirical life-expiry scanner</string>
+    <string name="module_badge">DIAGNOSTIC MODULE v1.0 // OFFLINE</string>
+
+    <!-- Home -->
+    <string name="home_start_diagnostics">Start Diagnostics</string>
+    <string name="home_how_it_works">How It Works</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_about_privacy">Disclaimer &amp; Privacy</string>
+    <string name="home_language_label">Language</string>
+    <string name="home_entertainment_note">Entertainment simulation only. Completely fictional.</string>
+
+    <!-- First launch disclaimer -->
+    <string name="disclaimer_title">DIAGNOSTIC NOTICE</string>
+    <string name="disclaimer_body">This is an entertainment simulation. The result is completely fictional and is not a medical conclusion or a real life-expectancy prediction.</string>
+    <string name="disclaimer_confirm">I Understand, Continue</string>
+
+    <!-- Navigation & common -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="stage_stub_badge">STAGE 1 SKELETON</string>
+
+    <!-- Scanner stub -->
+    <string name="scanner_title">Scanner Module</string>
+    <string name="scanner_stub_description">CameraX preview, interactive target circle (10–100 CU), and frame capture will be connected in Stage 2.</string>
+    <string name="scanner_open_outdated_stub">Test Outdated Image Notice</string>
+    <string name="scanner_open_analysis_stub">Simulate Analysis Flow</string>
+
+    <!-- Outdated image -->
+    <string name="outdated_title">OUTDATED IMAGE DETECTED</string>
+    <string name="outdated_subtitle">The diagnostic module requires fresh visual data.</string>
+    <string name="outdated_body">According to the Dynamic Biometric Synchronization Protocol, previously stored images may cause a temporal paradox and interfere with the calculation of your Life Potential Index.\n\nPlease perform a new scan using the diagnostic camera.</string>
+    <string name="outdated_open_camera">OPEN CAMERA</string>
+    <string name="outdated_back_to_scanner">BACK TO SCANNER</string>
+
+    <!-- Analysis stub -->
+    <string name="analysis_title">Processing Telemetry</string>
+    <string name="analysis_stub_description">5–8 second pseudo-scientific diagnostic sequence will be implemented in Stage 3.</string>
+    <string name="analysis_open_result_stub">Proceed to Result</string>
+
+    <!-- Result stub -->
+    <string name="result_title">Diagnostic Report</string>
+    <string name="result_stub_description">Fictional forecast, Life Potential Index, absurd conclusion, and text share sheet will be implemented in Stage 3.</string>
+    <string name="result_scan_again">Scan Again</string>
+    <string name="result_back_home">Back to Home</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language_section">Interface Language</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_ru">Русский</string>
+    <string name="settings_language_uk">Українська</string>
+    <string name="settings_language_change_title">Change Language?</string>
+    <string name="settings_language_change_message">Changing the language will reset current scan results. You will need to perform a new scan.</string>
+    <string name="settings_haptics_section">Tactile Feedback</string>
+    <string name="settings_haptics_title">Haptics</string>
+    <string name="settings_haptics_subtitle">Subtle vibration on shutter, controls, and completion (no sound).</string>
+
+    <!-- About -->
+    <string name="about_title">About &amp; Privacy</string>
+    <string name="about_how_it_works_title">How It Works</string>
+    <string name="about_how_it_works_body">Expiry Oracle is a satirical parody of medical diagnostic equipment. You frame a target circle in conventional units (CU), capture a frame, and receive a fictional humorous forecast.</string>
+    <string name="about_disclaimer_title">Entertainment Disclaimer</string>
+    <string name="about_disclaimer_body">This application is not a medical device. It does not analyze health, anatomy, age, or real life expectancy. All numbers and conclusions are fictional.</string>
+    <string name="about_privacy_title">Privacy Guarantee</string>
+    <string name="about_privacy_body">• No internet permission — 100% offline.\n• Photos are processed strictly in RAM and discarded immediately.\n• Nothing is saved to your gallery or sent to any server.</string>
+</resources>

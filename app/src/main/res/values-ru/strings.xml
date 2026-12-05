@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Expiry Oracle</string>
+    <string name="app_subtitle">Сатирический сканер срока годности</string>
+    <string name="module_badge">ДИАГНОСТИЧЕСКИЙ МОДУЛЬ v1.0 // ОФФЛАЙН</string>
+
+    <!-- Home -->
+    <string name="home_start_diagnostics">Начать диагностику</string>
+    <string name="home_how_it_works">Как это работает</string>
+    <string name="home_settings">Настройки</string>
+    <string name="home_about_privacy">Предупреждение и приватность</string>
+    <string name="home_language_label">Язык</string>
+    <string name="home_entertainment_note">Только развлекательная симуляция. Результат полностью вымышлен.</string>
+
+    <!-- First launch disclaimer -->
+    <string name="disclaimer_title">ПРЕДУПРЕЖДЕНИЕ</string>
+    <string name="disclaimer_body">Это развлекательная симуляция. Результат полностью вымышлен и не является медицинским заключением или прогнозом продолжительности жизни.</string>
+    <string name="disclaimer_confirm">Понятно, продолжить</string>
+
+    <!-- Navigation & common -->
+    <string name="action_back">Назад</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_confirm">Подтвердить</string>
+    <string name="stage_stub_badge">КАРКАС ЭТАПА 1</string>
+
+    <!-- Scanner stub -->
+    <string name="scanner_title">Модуль сканирования</string>
+    <string name="scanner_stub_description">Превью CameraX, интерактивный круг (10–100 УЕ) и фиксация кадра будут подключены на Этапе 2.</string>
+    <string name="scanner_open_outdated_stub">Проверить экран галереи</string>
+    <string name="scanner_open_analysis_stub">Симулировать анализ</string>
+
+    <!-- Outdated image -->
+    <string name="outdated_title">ОБНАРУЖЕНО УСТАРЕВШЕЕ ИЗОБРАЖЕНИЕ</string>
+    <string name="outdated_subtitle">Для корректной работы диагностического модуля необходимо получить свежие визуальные данные.</string>
+    <string name="outdated_body">Согласно протоколу динамической биометрической синхронизации, повторное использование ранее сохранённых изображений может вызвать временной парадокс и нарушить расчёт индекса жизненного потенциала.\n\nПожалуйста, выполните новое сканирование через диагностическую камеру.</string>
+    <string name="outdated_open_camera">Открыть камеру</string>
+    <string name="outdated_back_to_scanner">Вернуться к сканеру</string>
+
+    <!-- Analysis stub -->
+    <string name="analysis_title">Обработка телеметрии</string>
+    <string name="analysis_stub_description">Псевдонаучная анимация анализа на 5–8 секунд будет реализована на Этапе 3.</string>
+    <string name="analysis_open_result_stub">Перейти к результату</string>
+
+    <!-- Result stub -->
+    <string name="result_title">Диагностический отчёт</string>
+    <string name="result_stub_description">Шуточный прогноз, индекс жизненного потенциала, заключение и текстовый шеринг будут реализованы на Этапе 3.</string>
+    <string name="result_scan_again">Пройти ещё раз</string>
+    <string name="result_back_home">На главный экран</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language_section">Язык интерфейса</string>
+    <string name="settings_language_en">English</string>
+    <string name="settings_language_ru">Русский</string>
+    <string name="settings_language_uk">Українська</string>
+    <string name="settings_language_change_title">Сменить язык?</string>
+    <string name="settings_language_change_message">При смене языка текущие результаты будут сброшены, и сканирование потребуется пройти заново.</string>
+    <string name="settings_haptics_section">Тактильный отклик</string>
+    <string name="settings_haptics_title">Вибрация (Haptics)</string>
+    <string name="settings_haptics_subtitle">Лёгкий отклик при затворе, настройке круга и завершении анализа (без звука).</string>
+
+    <!-- About -->
+    <string name="about_title">О приложении и приватность</string>
+    <string name="about_how_it_works_title">Как это работает</string>
+    <string name="about_how_it_works_body">Expiry Oracle — это сатирическая пародия на медицинское диагностическое оборудование. Вы настраиваете круг в условных единицах (УЕ), делаете снимок и получаете шуточный прогноз.</string>
+    <string name="about_disclaimer_title">Предупреждение</string>
+    <string name="about_disclaimer_body">Приложение не является медицинским продуктом. Оно не определяет состояние здоровья, анатомию, возраст или реальную продолжительность жизни. Все показатели вымышлены.</string>
+    <string name="about_privacy_title">Гарантия приватности</string>
+    <string name="about_privacy_body">• Без доступа к интернету — 100% оффлайн.\n• Кадры обрабатываются только в оперативной памяти и сразу удаляются.\n• Фотографии не сохраняются в галерею и не отправляются на сервер.</string>
+</resources>
