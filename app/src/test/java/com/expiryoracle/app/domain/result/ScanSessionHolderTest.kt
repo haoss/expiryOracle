@@ -13,7 +13,7 @@ class ScanSessionHolderTest {
         val holder = ScanSessionHolder()
         holder.flagUnstableSignal()
 
-        val result = ScanResult(predictedYears = 73, lifePotentialIndex = 82, jokeVariantIndex = 4)
+        val result = ScanResult(oracleConfidenceIndex = 71, lifePotentialIndex = 82, jokeVariantIndex = 4)
         holder.setResult(result)
 
         assertEquals(result, holder.activeResult.value)

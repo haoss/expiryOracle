@@ -33,7 +33,7 @@ class JokeResultGeneratorTest {
                 variantCount = 16,
                 sessionSalt = diameter
             )
-            assertTrue(result.predictedYears in JokeResultGenerator.MIN_YEARS..JokeResultGenerator.MAX_YEARS)
+            assertTrue(result.oracleConfidenceIndex in JokeResultGenerator.MIN_CONFIDENCE..JokeResultGenerator.MAX_CONFIDENCE)
             assertTrue(result.lifePotentialIndex in JokeResultGenerator.MIN_INDEX..JokeResultGenerator.MAX_INDEX)
             assertTrue(result.jokeVariantIndex in 0 until 16)
         }
@@ -46,7 +46,7 @@ class JokeResultGeneratorTest {
             variantCount = 16,
             sessionSalt = Int.MIN_VALUE
         )
-        assertTrue(result.predictedYears in JokeResultGenerator.MIN_YEARS..JokeResultGenerator.MAX_YEARS)
+        assertTrue(result.oracleConfidenceIndex in JokeResultGenerator.MIN_CONFIDENCE..JokeResultGenerator.MAX_CONFIDENCE)
         assertTrue(result.lifePotentialIndex in JokeResultGenerator.MIN_INDEX..JokeResultGenerator.MAX_INDEX)
         assertTrue(result.jokeVariantIndex in 0 until 16)
     }

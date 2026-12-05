@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Expiry Oracle</string>
-    <string name="app_subtitle">Сатиричний сканер терміну придатності</string>
+    <string name="app_subtitle">Сатиричний сканер терміну придатності людини за фотографією будь-якого об’єкта.</string>
     <string name="module_badge">ДІАГНОСТИЧНИЙ МОДУЛЬ v1.0 // ОФЛАЙН</string>
 
     <!-- Home -->
@@ -9,7 +9,7 @@
     <string name="home_how_it_works">Як це працює</string>
     <string name="home_settings">Налаштування</string>
     <string name="home_about_privacy">Попередження та приватність</string>
-    <string name="home_entertainment_note">Лише розважальна симуляція. Результат повністю вигаданий.</string>
+    <string name="home_entertainment_note">Результат вигаданий — це розважальна симуляція, а не медичний прогноз.</string>
 
     <!-- First launch disclaimer -->
     <string name="disclaimer_title">ПОПЕРЕДЖЕННЯ</string>
@@ -74,6 +74,8 @@
     <!-- Result -->
     <string name="result_title">Діагностичний звіт</string>
     <string name="result_module_header">EXPIRY ORACLE // ДІАГНОСТИЧНЕ ЗВЕДЕННЯ</string>
+    <string name="result_oracle_confidence_label">ІНДЕКС ОРАКУЛЬНОЇ ВПЕВНЕНОСТІ</string>
+    <string name="result_oracle_confidence_value">Індекс оракульної впевненості: %1$d</string>
     <string name="result_life_potential_index">Індекс життєвого потенціалу: %1$d</string>
     <string name="result_explanation_label">ПСЕВДОНАУКОВЕ ПОЯСНЕННЯ</string>
     <string name="result_conclusion_label">ВИСНОВОК ОРАКУЛА</string>
@@ -83,13 +85,6 @@
     <string name="result_share_disclaimer">Лише для розваги. Не є медичним прогнозом.</string>
     <string name="result_scan_again">Пройти ще раз</string>
     <string name="result_back_home">На головний екран</string>
-
-    <plurals name="result_years_value">
-        <item quantity="one">%1$d рік</item>
-        <item quantity="few">%1$d роки</item>
-        <item quantity="many">%1$d років</item>
-        <item quantity="other">%1$d років</item>
-    </plurals>
 
     <string-array name="result_explanations">
         <item>Заломлення фотонів усередині кола вказує на підозріло вперту космічну витривалість.</item>

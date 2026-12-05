@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Expiry Oracle</string>
-    <string name="app_subtitle">A satirical life-expiry scanner</string>
+    <string name="app_subtitle">A satirical human expiry scanner using a photo of any object.</string>
     <string name="module_badge">DIAGNOSTIC MODULE v1.0 // OFFLINE</string>
 
     <!-- Home -->
@@ -9,7 +9,7 @@
     <string name="home_how_it_works">How It Works</string>
     <string name="home_settings">Settings</string>
     <string name="home_about_privacy">Disclaimer &amp; Privacy</string>
-    <string name="home_entertainment_note">Entertainment simulation only. Completely fictional.</string>
+    <string name="home_entertainment_note">Fictional result — an entertainment simulation, not a medical prediction.</string>
 
     <!-- First launch disclaimer -->
     <string name="disclaimer_title">DIAGNOSTIC NOTICE</string>
@@ -74,6 +74,8 @@
     <!-- Result -->
     <string name="result_title">Diagnostic Report</string>
     <string name="result_module_header">EXPIRY ORACLE // DIAGNOSTIC SUMMARY</string>
+    <string name="result_oracle_confidence_label">ORACLE CONFIDENCE INDEX</string>
+    <string name="result_oracle_confidence_value">Oracle Confidence Index: %1$d</string>
     <string name="result_life_potential_index">Life Potential Index: %1$d</string>
     <string name="result_explanation_label">PSEUDO-SCIENTIFIC EXPLANATION</string>
     <string name="result_conclusion_label">ORACLE CONCLUSION</string>
@@ -83,11 +85,6 @@
     <string name="result_share_disclaimer">For entertainment only. Not a medical prediction.</string>
     <string name="result_scan_again">Scan Again</string>
     <string name="result_back_home">Back to Home</string>
-
-    <plurals name="result_years_value">
-        <item quantity="one">%1$d year</item>
-        <item quantity="other">%1$d years</item>
-    </plurals>
 
     <string-array name="result_explanations">
         <item>Ambient photon refraction inside the target circle indicates suspiciously stubborn cosmic persistence.</item>

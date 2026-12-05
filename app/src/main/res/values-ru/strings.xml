@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Expiry Oracle</string>
-    <string name="app_subtitle">Сатирический сканер срока годности</string>
+    <string name="app_subtitle">Сатирический сканер срока годности человека по фотографии любого объекта.</string>
     <string name="module_badge">ДИАГНОСТИЧЕСКИЙ МОДУЛЬ v1.0 // ОФФЛАЙН</string>
 
     <!-- Home -->
@@ -9,7 +9,7 @@
     <string name="home_how_it_works">Как это работает</string>
     <string name="home_settings">Настройки</string>
     <string name="home_about_privacy">Предупреждение и приватность</string>
-    <string name="home_entertainment_note">Только развлекательная симуляция. Результат полностью вымышлен.</string>
+    <string name="home_entertainment_note">Результат вымышленный — это развлекательная симуляция, а не медицинский прогноз.</string>
 
     <!-- First launch disclaimer -->
     <string name="disclaimer_title">ПРЕДУПРЕЖДЕНИЕ</string>
@@ -74,6 +74,8 @@
     <!-- Result -->
     <string name="result_title">Диагностический отчёт</string>
     <string name="result_module_header">EXPIRY ORACLE // ДИАГНОСТИЧЕСКАЯ СВОДКА</string>
+    <string name="result_oracle_confidence_label">ИНДЕКС ОРАКУЛЬНОЙ УВЕРЕННОСТИ</string>
+    <string name="result_oracle_confidence_value">Индекс оракульной уверенности: %1$d</string>
     <string name="result_life_potential_index">Индекс жизненного потенциала: %1$d</string>
     <string name="result_explanation_label">ПСЕВДОНАУЧНОЕ ОБЪЯСНЕНИЕ</string>
     <string name="result_conclusion_label">ЗАКЛЮЧЕНИЕ ОРАКУЛА</string>
@@ -83,13 +85,6 @@
     <string name="result_share_disclaimer">Только для развлечения. Не является медицинским прогнозом.</string>
     <string name="result_scan_again">Пройти ещё раз</string>
     <string name="result_back_home">На главный экран</string>
-
-    <plurals name="result_years_value">
-        <item quantity="one">%1$d год</item>
-        <item quantity="few">%1$d года</item>
-        <item quantity="many">%1$d лет</item>
-        <item quantity="other">%1$d лет</item>
-    </plurals>
 
     <string-array name="result_explanations">
         <item>Преломление фотонов внутри круга указывает на подозрительно упрямое космическое долгожительство.</item>

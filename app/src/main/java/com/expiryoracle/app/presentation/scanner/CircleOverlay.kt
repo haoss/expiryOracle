@@ -15,8 +15,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
@@ -70,6 +74,7 @@ fun CircleOverlay(
         animationSpec = tween(durationMillis = 220),
         label = "circle_appear"
     )
+    val cutoutPath = remember { Path() }
 
     Canvas(
         modifier = modifier
@@ -121,6 +126,20 @@ fun CircleOverlay(
 
         val (cx, cy) = circle.centerPx(widthPx, heightPx)
         val center = Offset(cx, cy)
+
+        // Blackout everything outside the target circle so only the object inside is visible.
+        cutoutPath.rewind()
+        cutoutPath.addOval(
+            Rect(
+                left = cx - animatedRadius,
+                top = cy - animatedRadius,
+                right = cx + animatedRadius,
+                bottom = cy + animatedRadius
+            )
+        )
+        clipPath(path = cutoutPath, clipOp = ClipOp.Difference) {
+            drawRect(color = Color.Black)
+        }
 
         // Outer dark contrast halo for bright scenes
         drawCircle(

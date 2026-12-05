@@ -6,10 +6,10 @@ import kotlin.math.roundToInt
 
 /**
  * Fictional humorous scan outcome.
- * Entertainment-only logic: not a medical prediction.
+ * Entertainment-only logic: does not display or predict a lifespan in years.
  */
 data class ScanResult(
-    val predictedYears: Int,
+    val oracleConfidenceIndex: Int,
     val lifePotentialIndex: Int,
     val jokeVariantIndex: Int
 )
@@ -24,8 +24,8 @@ data class ScanResult(
  */
 object JokeResultGenerator {
 
-    const val MIN_YEARS = 18
-    const val MAX_YEARS = 142
+    const val MIN_CONFIDENCE = 42
+    const val MAX_CONFIDENCE = 99
     const val MIN_INDEX = 42
     const val MAX_INDEX = 99
 
@@ -52,8 +52,8 @@ object JokeResultGenerator {
                 sessionSalt.toLong() * 19L
         )
 
-        val yearsSpan = (MAX_YEARS - MIN_YEARS + 1).toLong()
-        val predictedYears = (MIN_YEARS + (rawSeed % yearsSpan)).toInt()
+        val confidenceSpan = (MAX_CONFIDENCE - MIN_CONFIDENCE + 1).toLong()
+        val oracleConfidenceIndex = (MIN_CONFIDENCE + (rawSeed % confidenceSpan)).toInt()
 
         val indexSpan = (MAX_INDEX - MIN_INDEX + 1).toLong()
         val lifePotentialIndex = (MIN_INDEX + ((rawSeed / 3L + metrics.circleDiameterCu.toLong()) % indexSpan)).toInt()
@@ -61,7 +61,7 @@ object JokeResultGenerator {
         val jokeVariantIndex = ((rawSeed / 7L + metrics.circleDiameterCu.toLong()) % variantCount.toLong()).toInt()
 
         return ScanResult(
-            predictedYears = predictedYears,
+            oracleConfidenceIndex = oracleConfidenceIndex,
             lifePotentialIndex = lifePotentialIndex,
             jokeVariantIndex = jokeVariantIndex
         )
