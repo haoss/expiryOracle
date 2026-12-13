@@ -70,6 +70,7 @@ fun ResultScreen(
     /** Custom laboratory; blank when the user has not set one or lacks access. */
     lab: LabIdentity,
     onOpenPremium: () -> Unit,
+    onOpenAppeal: () -> Unit,
     onScanAgain: () -> Unit,
     onBackHome: () -> Unit
 ) {
@@ -315,6 +316,11 @@ fun ResultScreen(
                         }
                     )
                 }
+
+                DiagnosticOutlinedButton(
+                    text = stringResource(R.string.result_appeal),
+                    onClick = onOpenAppeal
+                )
 
                 DiagnosticOutlinedButton(
                     text = stringResource(R.string.result_back_home),

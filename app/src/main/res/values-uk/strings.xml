@@ -149,7 +149,7 @@
     <string name="home_premium">Підтримати проєкт</string>
     <string name="premium_title">Підтримка</string>
     <string name="premium_intro">Подобається Оракул? Підтримайте розробку. На знак подяки відкриються додаткові розважальні функції. Точність вони не підвищують — її немає.</string>
-    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках\n• Журнал рідкісних експонатів\n• Звуки приладу: прогрів, писк і друк</string>
+    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках\n• Журнал рідкісних експонатів\n• Звуки приладу: прогрів, писк і друк\n• Апеляція до оракула на будь-який результат</string>
     <string name="premium_one_time">Разовий платіж, без підписки.</string>
     <string name="premium_support">Ви підтримуєте автора з його першим застосунком і надихаєте на серйозніші проєкти.</string>
     <string name="premium_buy">Підтримати за %1$s</string>
@@ -399,4 +399,37 @@
     <string name="settings_sounds_title">Звуки</string>
     <string name="settings_sounds_subtitle">Прогрів, писк затвора й друк звіту. Мовчать, коли телефон у беззвучному режимі.</string>
     <string name="settings_sounds_locked">Прилад уміє гудіти, пищати й друкувати. Відкрийте звуки за підтримку.</string>
+    <!-- Appeal to the oracle (Premium 3) -->
+    <string name="result_appeal">Подати апеляцію</string>
+    <string name="appeal_title">Апеляція до оракула</string>
+    <string name="appeal_intro">Не згодні з вердиктом? Подайте апеляцію. Індекси й висновок від цього не зміняться.</string>
+    <string name="appeal_locked">Апеляційний суд відкривається за підтримку. Ваш результат зачекає тут.</string>
+    <string name="appeal_choose_argument">Оберіть аргумент:</string>
+    <string name="appeal_step">Крок %1$d з %2$d</string>
+    <string name="appeal_your_argument">Аргумент: %1$s</string>
+    <string name="appeal_your_answer">Відповідь: %1$s</string>
+    <string name="appeal_oracle_asks">Оракул питає: %1$s</string>
+    <string name="appeal_ruling_header">ПОСТАНОВА</string>
+    <string name="appeal_disclaimer">Вигаданий результат. Для розваги.</string>
+    <string name="appeal_back_to_result">Повернутися до результату</string>
+    <string name="appeal_change_answer">Змінити відповідь</string>
+    <string name="appeal_change_argument">Інший аргумент</string>
+    <string name="appeal_arg_monday">У всьому винен понеділок</string>
+    <string name="appeal_arg_no_tea">Приладу забули запропонувати чай</string>
+    <string name="appeal_arg_drawer">Прошу викликати свідка з шухляди стола</string>
+    <string name="appeal_question_monday">Чи є свідок?</string>
+    <string name="appeal_question_no_tea">Який чай був би доречним?</string>
+    <string name="appeal_question_drawer">Хто саме чекає в шухляді?</string>
+    <string name="appeal_answer_monday_calendar">Календар згоден дати свідчення</string>
+    <string name="appeal_answer_monday_silence">Понеділок відмовився відповідати</string>
+    <string name="appeal_answer_tea_black">Чорний, без цукру</string>
+    <string name="appeal_answer_tea_coffee">Прилад п’є лише каву</string>
+    <string name="appeal_answer_drawer_battery">Самотня батарейка</string>
+    <string name="appeal_answer_drawer_wires">Клубок дротів</string>
+    <string name="appeal_ruling_monday_calendar">Календар долучено до справи. Понеділку призначено позачерговий вівторок.</string>
+    <string name="appeal_ruling_monday_silence">Мовчання понеділка зараховано як визнання. Апеляцію задоволено частково, по середах.</string>
+    <string name="appeal_ruling_tea_black">Прилад згоден на чорний чай. Вердикт залишено в силі, але тепер він бадьоріший.</string>
+    <string name="appeal_ruling_tea_coffee">Підміну напою визнано суттєвою. Справу передано кавоварці на перегляд.</string>
+    <string name="appeal_ruling_drawer_battery">Батарейка дала заряджені свідчення. Суд постановив: триматися бадьоріше.</string>
+    <string name="appeal_ruling_drawer_wires">Свідчення заплутані. Свідка розплутують, слухання перенесено на ніколи.</string>
 </resources>

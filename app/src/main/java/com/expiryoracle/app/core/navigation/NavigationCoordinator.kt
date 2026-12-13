@@ -23,6 +23,7 @@ import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.domain.settings.UserSettings
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
+import com.expiryoracle.app.presentation.appeal.AppealScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
 import com.expiryoracle.app.presentation.home.HomeScreen
 import com.expiryoracle.app.presentation.home.HomeViewModel
@@ -180,6 +181,7 @@ fun NavigationCoordinator(
                 unlockedCards = unlockedCards,
                 lab = if (labUnlocked) settings.lab else LabIdentity(),
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                onOpenAppeal = { navController.navigate(OracleRoutes.APPEAL) },
                 onScanAgain = {
                     appContainer.scanSessionHolder.clearResult()
                     navController.navigate(OracleRoutes.SCANNER) {
@@ -237,6 +239,19 @@ fun NavigationCoordinator(
                 onBuy = { activity?.let(repository::launchPurchase) },
                 onRestore = repository::restore,
                 onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(OracleRoutes.APPEAL) {
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_GAME_APPEAL)
+            }
+            AppealScreen(
+                unlocked = unlocked,
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                // Back to the same result; if it is gone (process death) Result sends us home.
+                onBackToResult = { navController.popBackStack() }
             )
         }
 

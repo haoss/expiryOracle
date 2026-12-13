@@ -149,7 +149,7 @@
     <string name="home_premium">Support the project</string>
     <string name="premium_title">Support</string>
     <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing\n• Appeal to the oracle on any result</string>
     <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Support for %1$s</string>
@@ -400,4 +400,37 @@
     <string name="settings_sounds_title">Sounds</string>
     <string name="settings_sounds_subtitle">Warm-up hum, shutter beep and report printing. Silent when your phone is muted.</string>
     <string name="settings_sounds_locked">The instrument can hum, beep and print. Unlock the sounds with Support.</string>
+    <!-- Appeal to the oracle (Premium 3) -->
+    <string name="result_appeal">File an appeal</string>
+    <string name="appeal_title">Appeal to the oracle</string>
+    <string name="appeal_intro">Disagree with the verdict? File an appeal. Your scores and conclusion stay exactly as they are.</string>
+    <string name="appeal_locked">The appeal court opens with Support. Your result will wait here.</string>
+    <string name="appeal_choose_argument">Choose your argument:</string>
+    <string name="appeal_step">Step %1$d of %2$d</string>
+    <string name="appeal_your_argument">Argument: %1$s</string>
+    <string name="appeal_your_answer">Answer: %1$s</string>
+    <string name="appeal_oracle_asks">The oracle asks: %1$s</string>
+    <string name="appeal_ruling_header">RULING</string>
+    <string name="appeal_disclaimer">Fictional result. For entertainment only.</string>
+    <string name="appeal_back_to_result">Back to the result</string>
+    <string name="appeal_change_answer">Change the answer</string>
+    <string name="appeal_change_argument">Another argument</string>
+    <string name="appeal_arg_monday">Monday is to blame for everything</string>
+    <string name="appeal_arg_no_tea">Nobody offered the device any tea</string>
+    <string name="appeal_arg_drawer">I call a witness from the desk drawer</string>
+    <string name="appeal_question_monday">Is there a witness?</string>
+    <string name="appeal_question_no_tea">Which tea would have been appropriate?</string>
+    <string name="appeal_question_drawer">Who exactly is waiting in the drawer?</string>
+    <string name="appeal_answer_monday_calendar">The calendar agrees to testify</string>
+    <string name="appeal_answer_monday_silence">Monday refused to answer</string>
+    <string name="appeal_answer_tea_black">Black, no sugar</string>
+    <string name="appeal_answer_tea_coffee">The device only drinks coffee</string>
+    <string name="appeal_answer_drawer_battery">A lonely battery</string>
+    <string name="appeal_answer_drawer_wires">A tangle of cables</string>
+    <string name="appeal_ruling_monday_calendar">The calendar is entered into evidence. Monday is sentenced to an extra Tuesday.</string>
+    <string name="appeal_ruling_monday_silence">Monday’s silence counts as a confession. Appeal partly granted, on Wednesdays only.</string>
+    <string name="appeal_ruling_tea_black">The device accepts black tea. The verdict stands, but it is more awake now.</string>
+    <string name="appeal_ruling_tea_coffee">The drink swap is ruled significant. The case goes to the coffee machine for review.</string>
+    <string name="appeal_ruling_drawer_battery">The battery gave a charged testimony. The court orders you to stay cheerful.</string>
+    <string name="appeal_ruling_drawer_wires">The testimony is tangled. The witness is being unravelled; hearing postponed until never.</string>
 </resources>

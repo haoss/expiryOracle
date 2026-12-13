@@ -149,7 +149,7 @@
     <string name="home_premium">Поддержать проект</string>
     <string name="premium_title">Поддержка</string>
     <string name="premium_intro">Нравится Оракул? Поддержите разработку. В благодарность откроются дополнительные развлекательные функции. Точность они не повышают — её нет.</string>
-    <string name="premium_features">В благодарность:\n• Карточка «Свидетельство о годности»\n• Карточка-этикетка «Годен до»\n• Наборы вердиктов для кота, офисного стула, бутерброда и пульта\n• Своя лаборатория и должность на карточках\n• Журнал редких экспонатов\n• Звуки прибора: прогрев, писк и печать</string>
+    <string name="premium_features">В благодарность:\n• Карточка «Свидетельство о годности»\n• Карточка-этикетка «Годен до»\n• Наборы вердиктов для кота, офисного стула, бутерброда и пульта\n• Своя лаборатория и должность на карточках\n• Журнал редких экспонатов\n• Звуки прибора: прогрев, писк и печать\n• Апелляция к оракулу на любой результат</string>
     <string name="premium_one_time">Разовый платёж, без подписки.</string>
     <string name="premium_support">Вы поддерживаете автора с его первым приложением и вдохновляете на более серьёзные проекты.</string>
     <string name="premium_buy">Поддержать за %1$s</string>
@@ -399,4 +399,37 @@
     <string name="settings_sounds_title">Звуки</string>
     <string name="settings_sounds_subtitle">Прогрев, писк затвора и печать отчёта. Молчат, когда телефон в беззвучном режиме.</string>
     <string name="settings_sounds_locked">Прибор умеет гудеть, пищать и печатать. Откройте звуки за поддержку.</string>
+    <!-- Appeal to the oracle (Premium 3) -->
+    <string name="result_appeal">Подать апелляцию</string>
+    <string name="appeal_title">Апелляция к оракулу</string>
+    <string name="appeal_intro">Не согласны с вердиктом? Подайте апелляцию. Индексы и заключение от этого не изменятся.</string>
+    <string name="appeal_locked">Апелляционный суд открывается за поддержку. Ваш результат подождёт здесь.</string>
+    <string name="appeal_choose_argument">Выберите аргумент:</string>
+    <string name="appeal_step">Шаг %1$d из %2$d</string>
+    <string name="appeal_your_argument">Аргумент: %1$s</string>
+    <string name="appeal_your_answer">Ответ: %1$s</string>
+    <string name="appeal_oracle_asks">Оракул спрашивает: %1$s</string>
+    <string name="appeal_ruling_header">ПОСТАНОВЛЕНИЕ</string>
+    <string name="appeal_disclaimer">Вымышленный результат. Для развлечения.</string>
+    <string name="appeal_back_to_result">Вернуться к результату</string>
+    <string name="appeal_change_answer">Изменить ответ</string>
+    <string name="appeal_change_argument">Другой аргумент</string>
+    <string name="appeal_arg_monday">Во всём виноват понедельник</string>
+    <string name="appeal_arg_no_tea">Прибору забыли предложить чай</string>
+    <string name="appeal_arg_drawer">Прошу вызвать свидетеля из ящика стола</string>
+    <string name="appeal_question_monday">Есть ли свидетель?</string>
+    <string name="appeal_question_no_tea">Какой чай был бы уместен?</string>
+    <string name="appeal_question_drawer">Кто именно ждёт в ящике?</string>
+    <string name="appeal_answer_monday_calendar">Календарь согласен дать показания</string>
+    <string name="appeal_answer_monday_silence">Понедельник отказался отвечать</string>
+    <string name="appeal_answer_tea_black">Чёрный, без сахара</string>
+    <string name="appeal_answer_tea_coffee">Прибор пьёт только кофе</string>
+    <string name="appeal_answer_drawer_battery">Одинокая батарейка</string>
+    <string name="appeal_answer_drawer_wires">Клубок проводов</string>
+    <string name="appeal_ruling_monday_calendar">Календарь приобщён к делу. Понедельнику назначен внеочередной вторник.</string>
+    <string name="appeal_ruling_monday_silence">Молчание понедельника засчитано как признание. Апелляция удовлетворена частично, по средам.</string>
+    <string name="appeal_ruling_tea_black">Прибор согласен на чёрный чай. Вердикт оставлен в силе, но теперь он бодрее.</string>
+    <string name="appeal_ruling_tea_coffee">Подмена напитка признана существенной. Дело передано кофемашине на пересмотр.</string>
+    <string name="appeal_ruling_drawer_battery">Батарейка дала заряженные показания. Суд постановил: держаться бодрее.</string>
+    <string name="appeal_ruling_drawer_wires">Показания запутанны. Свидетеля распутывают, слушание перенесено на никогда.</string>
 </resources>
