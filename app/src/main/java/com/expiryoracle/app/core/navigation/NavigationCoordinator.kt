@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -18,11 +20,17 @@ import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
 import com.expiryoracle.app.core.sound.OracleSound
 import com.expiryoracle.app.domain.entitlement.FeatureId
+import com.expiryoracle.app.domain.game.DuelRound
 import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.domain.settings.UserSettings
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
+import com.expiryoracle.app.presentation.appeal.AppealScreen
+import com.expiryoracle.app.presentation.games.CalibrationScreen
+import com.expiryoracle.app.presentation.games.DuelScreen
+import com.expiryoracle.app.presentation.games.GamesScreen
+import com.expiryoracle.app.presentation.games.duelName
 import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
 import com.expiryoracle.app.presentation.home.HomeScreen
 import com.expiryoracle.app.presentation.home.HomeViewModel
@@ -67,11 +75,17 @@ fun NavigationCoordinator(
             val homeViewModel: HomeViewModel = viewModel(factory = factory)
             HomeScreen(
                 viewModel = homeViewModel,
-                onStartDiagnostics = { navController.navigate(OracleRoutes.SCANNER) },
+                onStartDiagnostics = {
+                    // The calibration ritual (Premium, switchable) comes before the scanner.
+                    val ritual = appSettings.ritualEnabled && appContainer.entitlementRepository
+                        .isFeatureAvailable(FeatureId.PREMIUM_CALIBRATION_RITUAL)
+                    navController.navigate(if (ritual) OracleRoutes.CALIBRATION else OracleRoutes.SCANNER)
+                },
                 onOpenSettings = { navController.navigate(OracleRoutes.SETTINGS) },
                 onOpenAbout = { navController.navigate(OracleRoutes.ABOUT) },
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
-                onOpenJournal = { navController.navigate(OracleRoutes.JOURNAL) }
+                onOpenJournal = { navController.navigate(OracleRoutes.JOURNAL) },
+                onOpenGames = { navController.navigate(OracleRoutes.GAMES) }
             )
         }
 
@@ -97,7 +111,19 @@ fun NavigationCoordinator(
                     appContainer.scanSessionHolder.selectObjectPack(ObjectPack.NONE)
                 }
             }
+            val duelRound by appContainer.duelSessionHolder.round.collectAsStateWithLifecycle()
+            val duelTurn = duelRound?.takeIf { !it.isFinished }
+            val turnBanner = duelTurn?.let { round ->
+                val side = round.nextTurn
+                stringResource(
+                    R.string.duel_scanner_banner,
+                    side + 1,
+                    DuelRound.TURNS,
+                    duelName(if (side == 0) round.nameA else round.nameB, side)
+                )
+            }
             ScannerScreen(
+                turnBanner = turnBanner,
                 objectPack = objectPack,
                 packsUnlocked = packsUnlocked,
                 onSelectObjectPack = appContainer.scanSessionHolder::selectObjectPack,
@@ -107,7 +133,14 @@ fun NavigationCoordinator(
                 hapticsController = appContainer.hapticsController,
                 soundController = appContainer.soundController,
                 hasUnstableSignalNotice = { appContainer.scanSessionHolder.consumeUnstableSignalNotice() },
-                onBack = { navController.popBackStack(OracleRoutes.HOME, inclusive = false) },
+                onBack = {
+                    // A duel turn goes back to its instructions, a normal scan to Home.
+                    if (duelTurn != null) {
+                        navController.popBackStack(OracleRoutes.DUEL, inclusive = false)
+                    } else {
+                        navController.popBackStack(OracleRoutes.HOME, inclusive = false)
+                    }
+                },
                 onOpenOutdatedImage = { navController.navigate(OracleRoutes.OUTDATED_IMAGE) },
                 onProceedToAnalysis = { navController.navigate(OracleRoutes.ANALYSIS) }
             )
@@ -147,8 +180,17 @@ fun NavigationCoordinator(
                     navController.popBackStack(OracleRoutes.SCANNER, inclusive = false)
                 },
                 onProceedToResult = {
-                    navController.navigate(OracleRoutes.RESULT) {
-                        popUpTo(OracleRoutes.ANALYSIS) { inclusive = true }
+                    val duel = appContainer.duelSessionHolder
+                    val result = appContainer.scanSessionHolder.activeResult.value
+                    if (duel.isWaitingForScan && result != null) {
+                        // A duel turn: the scores stay hidden until both items are in.
+                        duel.recordScan(result)
+                        appContainer.scanSessionHolder.clearResult()
+                        navController.popBackStack(OracleRoutes.DUEL, inclusive = false)
+                    } else {
+                        navController.navigate(OracleRoutes.RESULT) {
+                            popUpTo(OracleRoutes.ANALYSIS) { inclusive = true }
+                        }
                     }
                 }
             )
@@ -180,6 +222,7 @@ fun NavigationCoordinator(
                 unlockedCards = unlockedCards,
                 lab = if (labUnlocked) settings.lab else LabIdentity(),
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                onOpenAppeal = { navController.navigate(OracleRoutes.APPEAL) },
                 onScanAgain = {
                     appContainer.scanSessionHolder.clearResult()
                     navController.navigate(OracleRoutes.SCANNER) {
@@ -211,10 +254,14 @@ fun NavigationCoordinator(
             val soundsUnlocked = remember(premium) {
                 appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_SOUNDS)
             }
+            val ritualUnlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CALIBRATION_RITUAL)
+            }
             SettingsScreen(
                 viewModel = settingsViewModel,
                 labUnlocked = labUnlocked,
                 soundsUnlocked = soundsUnlocked,
+                ritualUnlocked = ritualUnlocked,
                 onPreviewSound = { appContainer.soundController.preview(OracleSound.SHUTTER) },
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onBack = { navController.popBackStack() },
@@ -237,6 +284,90 @@ fun NavigationCoordinator(
                 onBuy = { activity?.let(repository::launchPurchase) },
                 onRestore = repository::restore,
                 onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(OracleRoutes.GAMES) {
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_GAME_DUEL)
+            }
+            GamesScreen(
+                unlocked = unlocked,
+                onOpenDuel = { navController.navigate(OracleRoutes.DUEL) },
+                onTryRitual = {
+                    appContainer.duelSessionHolder.end()
+                    navController.navigate(OracleRoutes.CALIBRATION)
+                },
+                onStartNormalScan = {
+                    appContainer.duelSessionHolder.end()
+                    navController.navigate(OracleRoutes.SCANNER)
+                },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(OracleRoutes.CALIBRATION) {
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CALIBRATION_RITUAL)
+            }
+            val view = LocalView.current
+            CalibrationScreen(
+                unlocked = unlocked,
+                onTapFeedback = {
+                    appContainer.soundController.play(OracleSound.STAGE_BEEP)
+                    appContainer.hapticsController.performStepTick(view, appSettings.hapticsEnabled)
+                },
+                onFinished = {
+                    // Skip and the automatic finish can both fire; open the scanner once.
+                    if (navController.currentDestination?.route == OracleRoutes.CALIBRATION) {
+                        navController.navigate(OracleRoutes.SCANNER) {
+                            popUpTo(OracleRoutes.CALIBRATION) { inclusive = true }
+                        }
+                    }
+                },
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(OracleRoutes.DUEL) {
+            val duel = appContainer.duelSessionHolder
+            val round by duel.round.collectAsStateWithLifecycle()
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_GAME_DUEL)
+            }
+            // Access revoked (refund): the round ends and the screen explains the lock.
+            LaunchedEffect(unlocked) {
+                if (!unlocked) duel.end()
+            }
+            DuelScreen(
+                unlocked = unlocked,
+                round = round,
+                onStart = duel::start,
+                onScanNext = { navController.navigate(OracleRoutes.SCANNER) },
+                onRematch = duel::rematch,
+                onOtherChallenge = duel::end,
+                onExit = {
+                    duel.end()
+                    navController.popBackStack()
+                },
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) }
+            )
+        }
+
+        composable(OracleRoutes.APPEAL) {
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_GAME_APPEAL)
+            }
+            AppealScreen(
+                unlocked = unlocked,
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                // Back to the same result; if it is gone (process death) Result sends us home.
+                onBackToResult = { navController.popBackStack() }
             )
         }
 

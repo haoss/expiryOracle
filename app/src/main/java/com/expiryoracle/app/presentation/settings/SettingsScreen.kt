@@ -23,7 +23,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,6 +50,7 @@ import com.expiryoracle.app.presentation.components.DiagnosticOutlinedButton
 import com.expiryoracle.app.presentation.components.DiagnosticPanel
 import com.expiryoracle.app.presentation.components.DiagnosticPrimaryButton
 import com.expiryoracle.app.presentation.components.DiagnosticTopBar
+import com.expiryoracle.app.presentation.components.oracleSwitchColors
 import com.expiryoracle.app.presentation.theme.OracleAmber
 import com.expiryoracle.app.presentation.theme.OracleSurfaceElevated
 import com.expiryoracle.app.presentation.theme.OracleTeal
@@ -64,6 +64,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     labUnlocked: Boolean,
     soundsUnlocked: Boolean,
+    ritualUnlocked: Boolean,
     onPreviewSound: () -> Unit,
     onOpenPremium: () -> Unit,
     onBack: () -> Unit,
@@ -144,18 +145,33 @@ fun SettingsScreen(
                         checked = uiState.hapticsEnabled && uiState.hapticsSupported,
                         onCheckedChange = viewModel::onHapticsToggled,
                         enabled = uiState.hapticsSupported,
-                        colors = SwitchDefaults.colors(checkedThumbColor = OracleTeal)
+                        colors = oracleSwitchColors()
                     )
                 }
             }
 
-            SoundsPanel(
+            PremiumTogglePanel(
+                section = stringResource(R.string.settings_sounds_section),
+                title = stringResource(R.string.settings_sounds_title),
+                subtitle = stringResource(R.string.settings_sounds_subtitle),
+                lockedText = stringResource(R.string.settings_sounds_locked),
                 unlocked = soundsUnlocked,
                 enabled = uiState.soundsEnabled,
                 onToggle = { enabled ->
                     viewModel.onSoundsToggled(enabled)
                     if (enabled) onPreviewSound()
                 },
+                onOpenPremium = onOpenPremium
+            )
+
+            PremiumTogglePanel(
+                section = stringResource(R.string.settings_ritual_section),
+                title = stringResource(R.string.settings_ritual_title),
+                subtitle = stringResource(R.string.settings_ritual_subtitle),
+                lockedText = stringResource(R.string.settings_ritual_locked),
+                unlocked = ritualUnlocked,
+                enabled = uiState.ritualEnabled,
+                onToggle = viewModel::onRitualToggled,
                 onOpenPremium = onOpenPremium
             )
 
@@ -211,7 +227,11 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SoundsPanel(
+private fun PremiumTogglePanel(
+    section: String,
+    title: String,
+    subtitle: String,
+    lockedText: String,
     unlocked: Boolean,
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
@@ -219,13 +239,13 @@ private fun SoundsPanel(
 ) {
     DiagnosticPanel {
         Text(
-            text = stringResource(R.string.settings_sounds_section),
+            text = section,
             style = MaterialTheme.typography.labelLarge,
             color = OracleTeal
         )
         if (!unlocked) {
             Text(
-                text = stringResource(R.string.settings_sounds_locked),
+                text = lockedText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = OracleTextSecondary
             )
@@ -248,12 +268,12 @@ private fun SoundsPanel(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.settings_sounds_title),
+                    text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     color = OracleTextPrimary
                 )
                 Text(
-                    text = stringResource(R.string.settings_sounds_subtitle),
+                    text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = OracleTextSecondary
                 )
@@ -261,7 +281,7 @@ private fun SoundsPanel(
             Switch(
                 checked = enabled,
                 onCheckedChange = onToggle,
-                colors = SwitchDefaults.colors(checkedThumbColor = OracleTeal)
+                colors = oracleSwitchColors()
             )
         }
     }

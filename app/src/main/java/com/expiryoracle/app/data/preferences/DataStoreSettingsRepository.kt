@@ -35,6 +35,7 @@ class DataStoreSettingsRepository(
         val LANGUAGE_TAG = stringPreferencesKey("language_tag")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
         val SOUNDS_ENABLED = booleanPreferencesKey("sounds_enabled")
+        val RITUAL_ENABLED = booleanPreferencesKey("ritual_enabled")
         val LAB_NAME = stringPreferencesKey("lab_name")
         val OPERATOR_TITLE = stringPreferencesKey("operator_title")
     }
@@ -53,6 +54,7 @@ class DataStoreSettingsRepository(
                 language = AppLanguage.fromTag(prefs[Keys.LANGUAGE_TAG]),
                 hapticsEnabled = prefs[Keys.HAPTICS_ENABLED] ?: true,
                 soundsEnabled = prefs[Keys.SOUNDS_ENABLED] ?: false,
+                ritualEnabled = prefs[Keys.RITUAL_ENABLED] ?: true,
                 lab = LabIdentity(
                     name = prefs[Keys.LAB_NAME].orEmpty(),
                     operatorTitle = prefs[Keys.OPERATOR_TITLE].orEmpty()
@@ -81,6 +83,12 @@ class DataStoreSettingsRepository(
     override suspend fun setSoundsEnabled(enabled: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[Keys.SOUNDS_ENABLED] = enabled
+        }
+    }
+
+    override suspend fun setRitualEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.RITUAL_ENABLED] = enabled
         }
     }
 

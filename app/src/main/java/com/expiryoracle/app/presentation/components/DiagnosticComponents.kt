@@ -25,6 +25,8 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,6 +40,7 @@ import com.expiryoracle.app.presentation.theme.OracleBorder
 import com.expiryoracle.app.presentation.theme.OracleGridLine
 import com.expiryoracle.app.presentation.theme.OracleOnAccent
 import com.expiryoracle.app.presentation.theme.OracleSurface
+import com.expiryoracle.app.presentation.theme.OracleSurfaceElevated
 import com.expiryoracle.app.presentation.theme.OracleTeal
 import com.expiryoracle.app.presentation.theme.OracleTealMuted
 import com.expiryoracle.app.presentation.theme.OracleTextPrimary
@@ -215,3 +218,16 @@ fun StageStubCard(
         )
     }
 }
+
+/**
+ * Colours shared by every settings switch. On: solid teal. Off: a visible grey
+ * thumb in an outlined track, so "off" does not look like "unavailable".
+ */
+@Composable
+fun oracleSwitchColors(): SwitchColors = SwitchDefaults.colors(
+    checkedThumbColor = OracleOnAccent,
+    checkedTrackColor = OracleTeal,
+    uncheckedThumbColor = OracleTextSecondary,
+    uncheckedTrackColor = OracleSurfaceElevated,
+    uncheckedBorderColor = OracleTextSecondary
+)

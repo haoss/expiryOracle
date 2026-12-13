@@ -149,7 +149,7 @@
     <string name="home_premium">Support the project</string>
     <string name="premium_title">Support</string>
     <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing\n• Appeal to the oracle on any result\n• Oracle games: item duel\n• Calibration ritual before a scan</string>
     <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Support for %1$s</string>
@@ -400,4 +400,120 @@
     <string name="settings_sounds_title">Sounds</string>
     <string name="settings_sounds_subtitle">Warm-up hum, shutter beep and report printing. Silent when your phone is muted.</string>
     <string name="settings_sounds_locked">The instrument can hum, beep and print. Unlock the sounds with Support.</string>
+    <!-- Appeal to the oracle (Premium 3) -->
+    <string name="result_appeal">File an appeal</string>
+    <string name="appeal_title">Appeal to the oracle</string>
+    <string name="appeal_intro">Disagree with the verdict? File an appeal. Your scores and conclusion stay exactly as they are.</string>
+    <string name="appeal_locked">The appeal court opens with Support. Your result will wait here.</string>
+    <string name="appeal_choose_argument">Choose your argument:</string>
+    <string name="appeal_step">Step %1$d of %2$d</string>
+    <string name="appeal_your_argument">Argument: %1$s</string>
+    <string name="appeal_your_answer">Answer: %1$s</string>
+    <string name="appeal_oracle_asks">The oracle asks: %1$s</string>
+    <string name="appeal_ruling_header">RULING</string>
+    <string name="appeal_disclaimer">Fictional result. For entertainment only.</string>
+    <string name="appeal_back_to_result">Back to the result</string>
+    <string name="appeal_change_answer">Change the answer</string>
+    <string name="appeal_change_argument">Another argument</string>
+    <string name="appeal_arg_monday">Monday is to blame for everything</string>
+    <string name="appeal_arg_no_tea">Nobody offered the device any tea</string>
+    <string name="appeal_arg_drawer">I call a witness from the desk drawer</string>
+    <string name="appeal_question_monday">Is there a witness?</string>
+    <string name="appeal_question_no_tea">Which tea would have been appropriate?</string>
+    <string name="appeal_question_drawer">Who exactly is waiting in the drawer?</string>
+    <string name="appeal_answer_monday_calendar">The calendar agrees to testify</string>
+    <string name="appeal_answer_monday_silence">Monday refused to answer</string>
+    <string name="appeal_answer_tea_black">Black, no sugar</string>
+    <string name="appeal_answer_tea_coffee">The device only drinks coffee</string>
+    <string name="appeal_answer_drawer_battery">A lonely battery</string>
+    <string name="appeal_answer_drawer_wires">A tangle of cables</string>
+    <string name="appeal_ruling_monday_calendar">The calendar is entered into evidence. Monday is sentenced to an extra Tuesday.</string>
+    <string name="appeal_ruling_monday_silence">Monday’s silence counts as a confession. Appeal partly granted, on Wednesdays only.</string>
+    <string name="appeal_ruling_tea_black">The device accepts black tea. The verdict stands, but it is more awake now.</string>
+    <string name="appeal_ruling_tea_coffee">The drink swap is ruled significant. The case goes to the coffee machine for review.</string>
+    <string name="appeal_ruling_drawer_battery">The battery gave a charged testimony. The court orders you to stay cheerful.</string>
+    <string name="appeal_ruling_drawer_wires">The testimony is tangled. The witness is being unravelled; hearing postponed until never.</string>
+    <!-- Oracle games and item duel (Premium 3) -->
+    <string name="home_games">Oracle games</string>
+    <string name="games_title">Oracle games</string>
+    <string name="games_intro">Short modes on top of the usual scan. You choose the objects; everything else is made up.</string>
+    <string name="games_duel_rules">Two items, one challenge, one verdict. 2 scans, 1–2 players.</string>
+    <string name="games_appeal_rules">Argue with a verdict in three steps. Open it with “File an appeal” on any normal result.</string>
+    <string name="games_appeal_start">Start a normal scan</string>
+    <string name="games_open">Open</string>
+    <string name="games_needs_support">Opens with Support.</string>
+    <string name="duel_title">Item duel</string>
+    <string name="duel_intro">Pick a challenge and two items. The oracle scans both and names the winner. A draw is possible.</string>
+    <string name="duel_locked">The duel opens with Support. You can read the rules before buying.</string>
+    <string name="duel_choose_challenge">Challenge</string>
+    <string name="duel_challenge_captain">Ship captain</string>
+    <string name="duel_rule_captain">The higher oracle confidence index wins.</string>
+    <string name="duel_challenge_tea">Tea station keeper</string>
+    <string name="duel_rule_tea">The life potential index closest to 70 wins.</string>
+    <string name="duel_challenge_monday">Keeper of Monday</string>
+    <string name="duel_rule_monday">The oracle confidence index closest to 55 wins.</string>
+    <string name="duel_names">Names (optional)</string>
+    <string name="duel_item_a">Item A</string>
+    <string name="duel_item_b">Item B</string>
+    <string name="duel_start">Start</string>
+    <string name="duel_turn">Turn %1$d of %2$d</string>
+    <string name="duel_turn_first">Point the circle at %1$s and scan it.</string>
+    <string name="duel_turn_second">First turn accepted. Pass the phone or get the second item ready: %1$s. Both scores open after this scan.</string>
+    <string name="duel_scan_item">Scan: %1$s</string>
+    <string name="duel_scanner_banner">Duel · Item %1$d of %2$d: %3$s</string>
+    <string name="duel_exit">Leave the duel</string>
+    <string name="duel_exit_title">Leave the duel?</string>
+    <string name="duel_exit_message">The unfinished round will be lost.</string>
+    <string name="duel_verdict_header">DUEL VERDICT</string>
+    <string name="duel_index_confidence">Oracle confidence index</string>
+    <string name="duel_index_potential">Life potential index</string>
+    <string name="duel_compared_target">%1$s, target %2$d</string>
+    <string name="duel_score_line">%1$s: %2$d</string>
+    <string name="duel_winner">Winner: %1$s</string>
+    <string name="duel_draw">Draw</string>
+    <string name="duel_draw_captain">Two captains on one bridge. For now the ship steers itself.</string>
+    <string name="duel_draw_tea">Both keepers are equally attentive. The kettle is embarrassed.</string>
+    <string name="duel_draw_monday">Monday is split evenly: half a morning each.</string>
+    <string name="duel_rematch">Rematch</string>
+    <string name="duel_other_challenge">Another challenge</string>
+    <string name="duel_to_catalog">Back to games</string>
+    <string-array name="duel_names">
+        <item>Mug</item>
+        <item>Remote</item>
+        <item>Slipper</item>
+        <item>Cactus</item>
+        <item>Kettle</item>
+        <item>Sock</item>
+    </string-array>
+    <string-array name="duel_win_captain">
+        <item>Ship captain: %1$s. The only one who never interrupted the ship’s kettle.</item>
+        <item>The helm goes to %1$s. The other one is put in charge of the seagulls.</item>
+    </string-array>
+    <string-array name="duel_win_tea">
+        <item>On tea watch: %1$s. The brew is in safe hands.</item>
+        <item>Best at sensing an almost-boiling kettle: %1$s.</item>
+    </string-array>
+    <string-array name="duel_win_monday">
+        <item>Keeper of Monday: %1$s. Congratulations are not customary.</item>
+        <item>Monday is entrusted to %1$s. The alarm clock has been notified.</item>
+    </string-array>
+    <!-- Calibration ritual (Premium 3) -->
+    <string name="settings_ritual_section">Calibration ritual</string>
+    <string name="settings_ritual_title">Ritual before a scan</string>
+    <string name="settings_ritual_subtitle">Warm up the quantum sensor before “Start Diagnostics”. Skippable, does not affect the result.</string>
+    <string name="settings_ritual_locked">Before each scan the instrument can ask you to warm up its quantum sensor. Opens with Support.</string>
+    <string name="ritual_title">Calibration ritual</string>
+    <string name="ritual_intro">Warm up the quantum sensor: tap it. Left alone, it cools down.</string>
+    <string name="ritual_locked">The ritual opens with Support. The scan works fine without it.</string>
+    <string name="ritual_to_scanner">Go to the scanner</string>
+    <string name="ritual_sensor_label">SENSOR WARMTH</string>
+    <string name="ritual_sensor_description">Quantum sensor, warmth %1$d percent. Tap to warm it up.</string>
+    <string name="ritual_stage_cold">The sensor is cold. Quanta are asleep.</string>
+    <string name="ritual_stage_waking">Quanta are waking up and stretching.</string>
+    <string name="ritual_stage_almost">Almost warm. Do not stop now.</string>
+    <string name="ritual_stage_ready">Sensor calibrated. The oracle is ready.</string>
+    <string name="ritual_skip">Skip</string>
+    <string name="ritual_note">The ritual does not affect the result.</string>
+    <string name="games_ritual_rules">A 5–10 second warm-up of the quantum sensor before a scan from Home. Turned on or off in Settings.</string>
+    <string name="games_ritual_try">Try it</string>
 </resources>
