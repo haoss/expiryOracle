@@ -35,9 +35,23 @@ class LabelContentTest {
         }
     }
 
+    // Letter lookarounds instead of \b: Java's \b treats Cyrillic letters as
+    // non-word characters, so "\bлет\b" would never match.
+    private val years = Regex(
+        "\\d|(?<!\\p{L})(years?|лет|года?|годы|годам?|років|рік|роки|року)(?!\\p{L})",
+        RegexOption.IGNORE_CASE
+    )
+
+    @Test
+    fun yearCheckCatchesEveryLanguage() {
+        listOf("in 2 years", "two years", "через пять лет", "два года", "долгие годы", "три роки", "п’ять років", "один рік")
+            .forEach { assertTrue(it, years.containsMatchIn(it)) }
+        listOf("Monday", "голубями", "второго четверга никогда", "роквуд", "погода")
+            .forEach { assertFalse(it, years.containsMatchIn(it)) }
+    }
+
     @Test
     fun bestBeforeNeverReadsAsDateOrNumberOfYears() {
-        val years = Regex("\\d|\\b(years?|лет|года?|років|рік|роки)\\b", RegexOption.IGNORE_CASE)
         for (locale in locales) {
             items(locale, "label_best_before").forEach {
                 assertFalse("$locale: $it", years.containsMatchIn(it))
