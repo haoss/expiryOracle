@@ -4,7 +4,9 @@ import com.expiryoracle.app.core.privacy.PrivacyManager
 import com.expiryoracle.app.domain.analysis.FrameAnalyzer
 import com.expiryoracle.app.domain.analysis.FrameMetrics
 import com.expiryoracle.app.domain.analysis.FrameValidationResult
+import com.expiryoracle.app.domain.result.JokeResultGenerator
 import com.expiryoracle.app.domain.result.ScanSessionHolder
+import com.expiryoracle.app.testutil.FakeExhibitJournalRepository
 import com.expiryoracle.app.testutil.FakeSettingsRepository
 import com.expiryoracle.app.testutil.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,6 +37,7 @@ class AnalysisViewModelTest {
             privacyManager = PrivacyManager(),
             scanSessionHolder = sessionHolder,
             settingsRepository = FakeSettingsRepository(),
+            exhibitJournal = FakeExhibitJournalRepository(),
             variantCount = 16,
             stageDurationMs = 10L,
             computeDispatcher = UnconfinedTestDispatcher(testScheduler)
@@ -59,6 +62,7 @@ class AnalysisViewModelTest {
             privacyManager = PrivacyManager(),
             scanSessionHolder = sessionHolder,
             settingsRepository = FakeSettingsRepository(),
+            exhibitJournal = FakeExhibitJournalRepository(),
             variantCount = 16,
             stageDurationMs = 100L,
             sessionSalt = 3,
@@ -86,6 +90,7 @@ class AnalysisViewModelTest {
             privacyManager = PrivacyManager(),
             scanSessionHolder = sessionHolder,
             settingsRepository = FakeSettingsRepository(),
+            exhibitJournal = FakeExhibitJournalRepository(),
             variantCount = 16,
             stageDurationMs = 1_000L,
             computeDispatcher = UnconfinedTestDispatcher(testScheduler)
@@ -100,5 +105,34 @@ class AnalysisViewModelTest {
         viewModel.onConfirmCancel { returned = true }
         assertTrue(returned)
         assertEquals(AnalysisDestination.NONE, viewModel.uiState.value.destination)
+    }
+
+    @Test
+    fun rareVerdictIsRecordedInTheJournal() = runTest {
+        val metrics = FrameMetrics(1080, 1920, 40, 0.2f, 0.5f, 0.2f, 0.02f, 85)
+        val salt = (0 until 1000).first {
+            JokeResultGenerator.generate(metrics, variantCount = 16, sessionSalt = it).rareVerdict != null
+        }
+        val expected = JokeResultGenerator.generate(metrics, 16, salt).rareVerdict
+        val journal = FakeExhibitJournalRepository()
+        val viewModel = AnalysisViewModel(
+            frameAnalyzer = object : FrameAnalyzer {
+                override fun analyzeAndReleaseActivePayload() = FrameValidationResult.Valid(metrics)
+            },
+            privacyManager = PrivacyManager(),
+            scanSessionHolder = ScanSessionHolder(),
+            settingsRepository = FakeSettingsRepository(),
+            exhibitJournal = journal,
+            variantCount = 16,
+            stageDurationMs = 10L,
+            sessionSalt = salt,
+            computeDispatcher = UnconfinedTestDispatcher(testScheduler)
+        )
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+        viewModel.startIfNeeded()
+        advanceTimeBy(100L)
+
+        assertEquals(setOf(expected), journal.state.value)
     }
 }

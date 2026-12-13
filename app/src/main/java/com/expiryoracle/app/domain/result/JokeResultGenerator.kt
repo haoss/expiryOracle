@@ -12,7 +12,9 @@ data class ScanResult(
     val oracleConfidenceIndex: Int,
     val lifePotentialIndex: Int,
     val jokeVariantIndex: Int,
-    val objectPack: ObjectPack = ObjectPack.NONE
+    val objectPack: ObjectPack = ObjectPack.NONE,
+    /** Replaces the conclusion when set. Does not change the indexes. */
+    val rareVerdict: RareVerdict? = null
 )
 
 /**
@@ -29,6 +31,9 @@ object JokeResultGenerator {
     const val MAX_CONFIDENCE = 99
     const val MIN_INDEX = 42
     const val MAX_INDEX = 99
+
+    /** About one scan in [RARE_ODDS] turns up a rare verdict. */
+    const val RARE_ODDS = 20L
 
     fun generate(
         metrics: FrameMetrics,
@@ -61,10 +66,17 @@ object JokeResultGenerator {
 
         val jokeVariantIndex = ((rawSeed / 7L + metrics.circleDiameterCu.toLong()) % variantCount.toLong()).toInt()
 
+        val rareVerdict = if ((rawSeed / 11L) % RARE_ODDS == 0L) {
+            RareVerdict.entries[((rawSeed / 23L) % RareVerdict.entries.size.toLong()).toInt()]
+        } else {
+            null
+        }
+
         return ScanResult(
             oracleConfidenceIndex = oracleConfidenceIndex,
             lifePotentialIndex = lifePotentialIndex,
-            jokeVariantIndex = jokeVariantIndex
+            jokeVariantIndex = jokeVariantIndex,
+            rareVerdict = rareVerdict
         )
     }
 }

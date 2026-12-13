@@ -9,9 +9,11 @@ import com.expiryoracle.app.core.haptics.HapticsController
 import com.expiryoracle.app.core.privacy.PrivacyManager
 import com.expiryoracle.app.data.entitlement.PlayEntitlementRepository
 import com.expiryoracle.app.data.localization.AppCompatLocaleController
+import com.expiryoracle.app.data.preferences.DataStoreExhibitJournalRepository
 import com.expiryoracle.app.data.preferences.DataStoreSettingsRepository
 import com.expiryoracle.app.domain.analysis.FrameAnalyzer
 import com.expiryoracle.app.domain.entitlement.EntitlementRepository
+import com.expiryoracle.app.domain.journal.ExhibitJournalRepository
 import com.expiryoracle.app.domain.localization.LocaleController
 import com.expiryoracle.app.domain.result.ScanSessionHolder
 import com.expiryoracle.app.domain.settings.SettingsRepository
@@ -25,6 +27,10 @@ class AppContainer(context: Context) {
 
     val settingsRepository: SettingsRepository by lazy {
         DataStoreSettingsRepository(appContext)
+    }
+
+    val exhibitJournalRepository: ExhibitJournalRepository by lazy {
+        DataStoreExhibitJournalRepository(appContext)
     }
 
     val playEntitlementRepository: PlayEntitlementRepository by lazy {

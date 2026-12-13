@@ -105,7 +105,10 @@ fun ResultScreen(
         minOf(explanations.size, conclusions.size).coerceAtLeast(1)
     )
     val explanationText = explanations.getOrElse(safeIndex) { "" }
-    val conclusionText = conclusions.getOrElse(safeIndex) { "" }
+    val rareVerdict = activeResult.rareVerdict
+    val rareVerdicts = stringArrayResource(R.array.rare_verdicts)
+    val conclusionText = rareVerdict?.let { rareVerdicts.getOrNull(it.ordinal) }
+        ?: conclusions.getOrElse(safeIndex) { "" }
 
     val confidenceValueText = stringResource(
         R.string.result_oracle_confidence_value,
@@ -241,7 +244,11 @@ fun ResultScreen(
 
                         DiagnosticPanel {
                             Text(
-                                text = stringResource(R.string.result_conclusion_label),
+                                text = if (rareVerdict != null) {
+                                    stringResource(R.string.result_rare_label, rareVerdict.number)
+                                } else {
+                                    stringResource(R.string.result_conclusion_label)
+                                },
                                 style = MaterialTheme.typography.labelSmall,
                                 color = OracleAmber
                             )
@@ -250,6 +257,13 @@ fun ResultScreen(
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = OracleTextPrimary
                             )
+                            if (rareVerdict != null) {
+                                Text(
+                                    text = stringResource(R.string.result_rare_note),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = OracleTeal
+                                )
+                            }
                         }
 
                         Surface(

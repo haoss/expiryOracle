@@ -12,4 +12,5 @@ object OracleRoutes {
     const val SETTINGS = "settings"
     const val ABOUT = "about"
     const val PREMIUM = "premium"
+    const val JOURNAL = "journal"
 }

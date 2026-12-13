@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.stringArrayResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -24,6 +25,7 @@ import com.expiryoracle.app.presentation.analysis.AnalysisScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
 import com.expiryoracle.app.presentation.home.HomeScreen
 import com.expiryoracle.app.presentation.home.HomeViewModel
+import com.expiryoracle.app.presentation.journal.JournalScreen
 import com.expiryoracle.app.presentation.outdatedimage.OutdatedImageScreen
 import com.expiryoracle.app.presentation.premium.PremiumScreen
 import com.expiryoracle.app.presentation.result.ResultCardType
@@ -32,6 +34,7 @@ import com.expiryoracle.app.presentation.scanner.ScannerScreen
 import com.expiryoracle.app.presentation.scanner.ScannerViewModel
 import com.expiryoracle.app.presentation.settings.SettingsScreen
 import com.expiryoracle.app.presentation.settings.SettingsViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun NavigationCoordinator(
@@ -57,7 +60,8 @@ fun NavigationCoordinator(
                 onStartDiagnostics = { navController.navigate(OracleRoutes.SCANNER) },
                 onOpenSettings = { navController.navigate(OracleRoutes.SETTINGS) },
                 onOpenAbout = { navController.navigate(OracleRoutes.ABOUT) },
-                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) }
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                onOpenJournal = { navController.navigate(OracleRoutes.JOURNAL) }
             )
         }
 
@@ -118,6 +122,7 @@ fun NavigationCoordinator(
                         privacyManager = appContainer.privacyManager,
                         scanSessionHolder = appContainer.scanSessionHolder,
                         settingsRepository = appContainer.settingsRepository,
+                        exhibitJournal = appContainer.exhibitJournalRepository,
                         variantCount = variantCount
                     )
                 }
@@ -214,6 +219,24 @@ fun NavigationCoordinator(
                 state = premium,
                 onBuy = { activity?.let(repository::launchPurchase) },
                 onRestore = repository::restore,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(OracleRoutes.JOURNAL) {
+            val journal = appContainer.exhibitJournalRepository
+            val found by journal.found.collectAsStateWithLifecycle(initialValue = emptySet())
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository
+                    .isFeatureAvailable(FeatureId.PREMIUM_RESULT_COLLECTION_RARE)
+            }
+            val scope = rememberCoroutineScope()
+            JournalScreen(
+                found = found,
+                unlocked = unlocked,
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
+                onClear = { scope.launch { journal.clear() } },
                 onBack = { navController.popBackStack() }
             )
         }

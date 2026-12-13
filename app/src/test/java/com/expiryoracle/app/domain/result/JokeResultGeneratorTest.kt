@@ -50,4 +50,22 @@ class JokeResultGeneratorTest {
         assertTrue(result.lifePotentialIndex in JokeResultGenerator.MIN_INDEX..JokeResultGenerator.MAX_INDEX)
         assertTrue(result.jokeVariantIndex in 0 until 16)
     }
+
+    @Test
+    fun rareVerdictsAreRareButAllReachable() {
+        val results = (0 until 4000).map { salt ->
+            JokeResultGenerator.generate(sampleMetrics, variantCount = 16, sessionSalt = salt)
+        }
+        val rare = results.mapNotNull { it.rareVerdict }
+        // About one scan in twenty.
+        assertTrue("rare count ${rare.size}", rare.size in 120..320)
+        assertEquals(RareVerdict.entries.toSet(), rare.toSet())
+    }
+
+    @Test
+    fun rareVerdictIdsAreUnique() {
+        val ids = RareVerdict.entries.map { it.id }
+        assertEquals(ids.size, ids.toSet().size)
+        RareVerdict.entries.forEach { assertEquals(it, RareVerdict.fromId(it.id)) }
+    }
 }

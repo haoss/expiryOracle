@@ -38,7 +38,8 @@ fun HomeScreen(
     onStartDiagnostics: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
-    onOpenPremium: () -> Unit
+    onOpenPremium: () -> Unit,
+    onOpenJournal: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -85,6 +86,11 @@ fun HomeScreen(
             DiagnosticOutlinedButton(
                 text = stringResource(R.string.home_how_it_works),
                 onClick = onOpenAbout
+            )
+
+            DiagnosticOutlinedButton(
+                text = stringResource(R.string.home_journal),
+                onClick = onOpenJournal
             )
 
             DiagnosticOutlinedButton(

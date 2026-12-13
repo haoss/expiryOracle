@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.expiryoracle.app.core.privacy.PrivacyManager
 import com.expiryoracle.app.domain.analysis.FrameAnalyzer
 import com.expiryoracle.app.domain.analysis.FrameValidationResult
+import com.expiryoracle.app.domain.journal.ExhibitJournalRepository
 import com.expiryoracle.app.domain.result.JokeResultGenerator
 import com.expiryoracle.app.domain.result.ScanSessionHolder
 import com.expiryoracle.app.domain.settings.SettingsRepository
@@ -40,6 +41,7 @@ class AnalysisViewModel(
     private val privacyManager: PrivacyManager,
     private val scanSessionHolder: ScanSessionHolder,
     settingsRepository: SettingsRepository,
+    private val exhibitJournal: ExhibitJournalRepository,
     private val variantCount: Int,
     private val stageDurationMs: Long = DEFAULT_STAGE_DURATION_MS,
     private val sessionSalt: Int = (System.currentTimeMillis() % 97).toInt(),
@@ -92,6 +94,8 @@ class AnalysisViewModel(
                         delay(stageDurationMs)
                     }
                     scanSessionHolder.setResult(result)
+                    // Collected even before the purchase, so finds are waiting in the journal.
+                    result.rareVerdict?.let { exhibitJournal.add(it) }
                     internalState.update {
                         it.copy(
                             showCancelDialog = false,

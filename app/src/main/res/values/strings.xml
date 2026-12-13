@@ -143,13 +143,13 @@
     <string name="about_disclaimer_title">Entertainment Disclaimer</string>
     <string name="about_disclaimer_body">This application is not a medical device. It does not analyze health, anatomy, age, or real life expectancy. All numbers and conclusions are fictional.</string>
     <string name="about_privacy_title">Privacy Guarantee</string>
-    <string name="about_privacy_body">• No internet permission — 100% offline.\n• Photos are processed strictly in RAM and discarded immediately.\n• Nothing is saved to your gallery or sent to any server.\n• Optional Support is processed by Google Play: the app never sees your payment details.</string>
+    <string name="about_privacy_body">• No internet permission — 100% offline.\n• Photos are processed strictly in RAM and discarded immediately.\n• Nothing is saved to your gallery or sent to any server.\n• Optional Support is processed by Google Play: the app never sees your payment details.\n• Rare verdicts you find are remembered by number only, on this device. You can clear them in the journal.</string>
 
     <!-- Premium -->
     <string name="home_premium">Support the project</string>
     <string name="premium_title">Support</string>
     <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts</string>
     <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Support for %1$s</string>
@@ -369,4 +369,30 @@
     <string name="settings_lab_save">Save</string>
     <string name="settings_lab_saved">Saved ✓</string>
     <string name="label_header_custom">PRODUCT OF %1$s // NOT FOR CONSUMPTION</string>
+    <!-- Exhibit journal (Premium 2) -->
+    <string name="home_journal">Exhibit journal</string>
+    <string name="journal_count">Found: %1$d of %2$d</string>
+    <string name="journal_subtitle">Rare verdicts turn up in about one scan in twenty, and each one you find stays here. Only verdict numbers are stored, on this device.</string>
+    <string name="journal_locked">Your finds are already being collected. Support the project to read them here.</string>
+    <string name="journal_number">No. %1$d</string>
+    <string name="journal_clear">Clear journal</string>
+    <string name="journal_clear_title">Clear the journal?</string>
+    <string name="journal_clear_message">All found exhibits will be forgotten. This cannot be undone.</string>
+    <string name="result_rare_label">RARE EXHIBIT No. %1$d</string>
+    <string name="result_rare_note">Added to the exhibit journal.</string>
+    <string name="journal_unknown" translatable="false">\???</string>
+    <string-array name="rare_verdicts">
+        <item>The oracle blinked first. This has happened twice in recorded history.</item>
+        <item>Specimen declared a protected landmark. Please do not lean on it.</item>
+        <item>The scanner requests your autograph for its personal collection.</item>
+        <item>Expiry date not found. It was last seen leaving with your left sock.</item>
+        <item>Result too fresh to display. Please let it cool for five minutes.</item>
+        <item>The oracle has filed a complaint: you are statistically inconvenient.</item>
+        <item>Rare reading: the circle measured you back.</item>
+        <item>Warranty upgraded to “until further notice”. No further notice is planned.</item>
+        <item>The lab coat fainted. The oracle carries on alone.</item>
+        <item>Object added to the museum of things that refused to expire.</item>
+        <item>Calibration error: the oracle is now the one being examined.</item>
+        <item>Golden reading. Frame it, then pretend it was intentional.</item>
+    </string-array>
 </resources>
