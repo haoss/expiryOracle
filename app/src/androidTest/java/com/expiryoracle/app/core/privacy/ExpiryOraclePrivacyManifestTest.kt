@@ -32,6 +32,7 @@ class ExpiryOraclePrivacyManifestTest {
         val permissions = packageInfo.requestedPermissions?.toSet() ?: emptySet()
         assertTrue(permissions.contains(Manifest.permission.CAMERA))
         assertFalse(permissions.contains(Manifest.permission.INTERNET))
+        assertFalse(permissions.contains(Manifest.permission.ACCESS_NETWORK_STATE))
         assertFalse(permissions.contains(Manifest.permission.VIBRATE))
         assertFalse(permissions.contains(Manifest.permission.READ_EXTERNAL_STORAGE))
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

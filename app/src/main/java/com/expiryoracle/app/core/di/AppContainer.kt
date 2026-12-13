@@ -7,7 +7,7 @@ import com.expiryoracle.app.core.camera.BitmapFrameAnalyzer
 import com.expiryoracle.app.core.camera.CameraController
 import com.expiryoracle.app.core.haptics.HapticsController
 import com.expiryoracle.app.core.privacy.PrivacyManager
-import com.expiryoracle.app.data.entitlement.FreeOnlyEntitlementRepository
+import com.expiryoracle.app.data.entitlement.PlayEntitlementRepository
 import com.expiryoracle.app.data.localization.AppCompatLocaleController
 import com.expiryoracle.app.data.preferences.DataStoreSettingsRepository
 import com.expiryoracle.app.domain.analysis.FrameAnalyzer
@@ -27,9 +27,12 @@ class AppContainer(context: Context) {
         DataStoreSettingsRepository(appContext)
     }
 
-    val entitlementRepository: EntitlementRepository by lazy {
-        FreeOnlyEntitlementRepository()
+    val playEntitlementRepository: PlayEntitlementRepository by lazy {
+        PlayEntitlementRepository(appContext)
     }
+
+    val entitlementRepository: EntitlementRepository
+        get() = playEntitlementRepository
 
     val hapticsController: HapticsController by lazy {
         HapticsController(appContext)

@@ -1,5 +1,6 @@
 package com.expiryoracle.app.core.navigation
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -19,6 +20,7 @@ import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
 import com.expiryoracle.app.presentation.home.HomeScreen
 import com.expiryoracle.app.presentation.home.HomeViewModel
 import com.expiryoracle.app.presentation.outdatedimage.OutdatedImageScreen
+import com.expiryoracle.app.presentation.premium.PremiumScreen
 import com.expiryoracle.app.presentation.result.ResultScreen
 import com.expiryoracle.app.presentation.scanner.ScannerScreen
 import com.expiryoracle.app.presentation.scanner.ScannerViewModel
@@ -48,7 +50,8 @@ fun NavigationCoordinator(
                 viewModel = homeViewModel,
                 onStartDiagnostics = { navController.navigate(OracleRoutes.SCANNER) },
                 onOpenSettings = { navController.navigate(OracleRoutes.SETTINGS) },
-                onOpenAbout = { navController.navigate(OracleRoutes.ABOUT) }
+                onOpenAbout = { navController.navigate(OracleRoutes.ABOUT) },
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) }
             )
         }
 
@@ -150,6 +153,18 @@ fun NavigationCoordinator(
                         popUpTo(OracleRoutes.HOME) { inclusive = true }
                     }
                 }
+            )
+        }
+
+        composable(OracleRoutes.PREMIUM) {
+            val repository = appContainer.playEntitlementRepository
+            val premium by repository.premium.collectAsStateWithLifecycle()
+            val activity = LocalActivity.current
+            PremiumScreen(
+                state = premium,
+                onBuy = { activity?.let(repository::launchPurchase) },
+                onRestore = repository::restore,
+                onBack = { navController.popBackStack() }
             )
         }
 

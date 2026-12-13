@@ -9,12 +9,14 @@ navigationCompose = "2.9.0"
 datastorePreferences = "1.1.4"
 appcompat = "1.7.0"
 camerax = "1.4.2"
+billing = "9.2.1"
 coroutines = "1.10.1"
 junit = "4.13.2"
 androidxJunit = "1.2.1"
 espressoCore = "3.6.1"
 
 [libraries]
+billing = { group = "com.android.billingclient", name = "billing", version.ref = "billing" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }

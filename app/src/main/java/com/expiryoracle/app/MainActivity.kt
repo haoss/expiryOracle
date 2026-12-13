@@ -36,4 +36,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        // Purchases can change outside the app (pending payment, refund).
+        (application as ExpiryOracleApplication).appContainer.playEntitlementRepository.refresh()
+    }
 }

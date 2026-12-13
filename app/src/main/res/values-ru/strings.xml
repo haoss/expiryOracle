@@ -144,4 +144,17 @@
     <string name="about_disclaimer_body">Приложение не является медицинским продуктом. Оно не определяет состояние здоровья, анатомию, возраст или реальную продолжительность жизни. Все показатели вымышлены.</string>
     <string name="about_privacy_title">Гарантия приватности</string>
     <string name="about_privacy_body">• Без доступа к интернету — 100% оффлайн.\n• Кадры обрабатываются только в оперативной памяти и сразу удаляются.\n• Фотографии не сохраняются в галерею и не отправляются на сервер.</string>
+
+    <!-- Premium -->
+    <string name="home_premium">Premium</string>
+    <string name="premium_title">Premium</string>
+    <string name="premium_intro">Открывает дополнительный развлекательный контент. Точность не повышает — её нет.</string>
+    <string name="premium_features">• Карточка «Свидетельство о годности»\n• Карточка-этикетка «Годен до»\n• Наборы вердиктов для котов, чайников, офисных стульев и не только</string>
+    <string name="premium_one_time">Разовая покупка, без подписки.</string>
+    <string name="premium_buy">Купить за %1$s</string>
+    <string name="premium_restore">Восстановить покупки</string>
+    <string name="premium_owned">Premium открыт. Спасибо!</string>
+    <string name="premium_pending">Платёж обрабатывается. Premium откроется после подтверждения.</string>
+    <string name="premium_unavailable">Магазин сейчас недоступен. Бесплатное сканирование работает как обычно.</string>
+    <string name="premium_nothing_to_restore">Прошлых покупок не найдено.</string>
 </resources>
