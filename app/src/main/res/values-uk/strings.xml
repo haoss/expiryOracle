@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Expiry Oracle</string>
     <string name="app_subtitle">Сатиричний сканер терміну придатності людини за фотографією будь-якого об’єкта.</string>
-    <string name="module_badge">ДІАГНОСТИЧНИЙ МОДУЛЬ v1.0 // ОФЛАЙН</string>
+    <string name="module_badge">ДІАГНОСТИЧНИЙ МОДУЛЬ v%1$s // ОФЛАЙН</string>
 
     <!-- Home -->
     <string name="home_start_diagnostics">Почати діагностику</string>

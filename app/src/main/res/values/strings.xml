@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Expiry Oracle</string>
     <string name="app_subtitle">A satirical human expiry scanner using a photo of any object.</string>
-    <string name="module_badge">DIAGNOSTIC MODULE v1.0 // OFFLINE</string>
+    <string name="module_badge">DIAGNOSTIC MODULE v%1$s // OFFLINE</string>
 
     <!-- Home -->
     <string name="home_start_diagnostics">Start Diagnostics</string>

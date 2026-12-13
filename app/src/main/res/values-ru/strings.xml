@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Expiry Oracle</string>
     <string name="app_subtitle">Сатирический сканер срока годности человека по фотографии любого объекта.</string>
-    <string name="module_badge">ДИАГНОСТИЧЕСКИЙ МОДУЛЬ v1.0 // ОФФЛАЙН</string>
+    <string name="module_badge">ДИАГНОСТИЧЕСКИЙ МОДУЛЬ v%1$s // ОФФЛАЙН</string>
 
     <!-- Home -->
     <string name="home_start_diagnostics">Начать диагностику</string>
