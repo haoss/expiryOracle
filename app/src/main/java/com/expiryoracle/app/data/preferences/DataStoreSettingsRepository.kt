@@ -22,7 +22,7 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 )
 
 /**
- * Persists only UI preferences (disclaimer acknowledgment, language, haptics) and the
+ * Persists only UI preferences (disclaimer acknowledgment, language, haptics, sounds) and the
  * laboratory name and title the user types for Premium cards. Stays on the device.
  * Never stores camera frames, scan parameters, or diagnostic results.
  */
@@ -34,6 +34,7 @@ class DataStoreSettingsRepository(
         val DISCLAIMER_ACCEPTED = booleanPreferencesKey("disclaimer_accepted")
         val LANGUAGE_TAG = stringPreferencesKey("language_tag")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
+        val SOUNDS_ENABLED = booleanPreferencesKey("sounds_enabled")
         val LAB_NAME = stringPreferencesKey("lab_name")
         val OPERATOR_TITLE = stringPreferencesKey("operator_title")
     }
@@ -51,6 +52,7 @@ class DataStoreSettingsRepository(
                 disclaimerAccepted = prefs[Keys.DISCLAIMER_ACCEPTED] ?: false,
                 language = AppLanguage.fromTag(prefs[Keys.LANGUAGE_TAG]),
                 hapticsEnabled = prefs[Keys.HAPTICS_ENABLED] ?: true,
+                soundsEnabled = prefs[Keys.SOUNDS_ENABLED] ?: false,
                 lab = LabIdentity(
                     name = prefs[Keys.LAB_NAME].orEmpty(),
                     operatorTitle = prefs[Keys.OPERATOR_TITLE].orEmpty()
@@ -73,6 +75,12 @@ class DataStoreSettingsRepository(
     override suspend fun setHapticsEnabled(enabled: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[Keys.HAPTICS_ENABLED] = enabled
+        }
+    }
+
+    override suspend fun setSoundsEnabled(enabled: Boolean) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.SOUNDS_ENABLED] = enabled
         }
     }
 

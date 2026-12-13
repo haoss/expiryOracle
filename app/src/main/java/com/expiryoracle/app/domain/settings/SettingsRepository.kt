@@ -18,6 +18,8 @@ data class UserSettings(
     val disclaimerAccepted: Boolean = false,
     val language: AppLanguage = AppLanguage.ENGLISH,
     val hapticsEnabled: Boolean = true,
+    /** Premium instrument sounds; off until the user turns them on. */
+    val soundsEnabled: Boolean = false,
     val lab: LabIdentity = LabIdentity()
 )
 
@@ -26,6 +28,7 @@ interface SettingsRepository {
     suspend fun setDisclaimerAccepted(accepted: Boolean)
     suspend fun setLanguage(language: AppLanguage)
     suspend fun setHapticsEnabled(enabled: Boolean)
+    suspend fun setSoundsEnabled(enabled: Boolean)
     suspend fun setLabName(name: String)
     suspend fun setOperatorTitle(title: String)
 }

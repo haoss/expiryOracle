@@ -59,6 +59,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.expiryoracle.app.BuildConfig
 import com.expiryoracle.app.R
 import com.expiryoracle.app.core.haptics.HapticsController
+import com.expiryoracle.app.core.sound.OracleSound
+import com.expiryoracle.app.core.sound.SoundController
 import com.expiryoracle.app.presentation.components.DiagnosticBadge
 import com.expiryoracle.app.presentation.components.DiagnosticGridBackground
 import com.expiryoracle.app.presentation.components.DiagnosticPanel
@@ -74,6 +76,7 @@ import com.expiryoracle.app.presentation.theme.OracleTextSecondary
 fun AnalysisScreen(
     viewModel: AnalysisViewModel,
     hapticsController: HapticsController,
+    soundController: SoundController,
     onBackToScanner: () -> Unit,
     onProceedToResult: () -> Unit
 ) {
@@ -107,6 +110,12 @@ fun AnalysisScreen(
 
     LaunchedEffect(Unit) {
         viewModel.startIfNeeded()
+        soundController.play(OracleSound.WARM_UP)
+    }
+
+    // A short beep as each new stage starts (the first one overlaps the warm-up).
+    LaunchedEffect(uiState.currentStageIndex) {
+        if (uiState.currentStageIndex > 0) soundController.play(OracleSound.STAGE_BEEP)
     }
 
     LaunchedEffect(uiState.destination) {
@@ -117,6 +126,7 @@ fun AnalysisScreen(
             }
             AnalysisDestination.RESULT -> {
                 hapticsController.performCompletionPulse(view, uiState.hapticsEnabled)
+                soundController.play(OracleSound.PRINT)
                 onProceedToResult()
             }
         }

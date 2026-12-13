@@ -27,6 +27,10 @@ class FakeSettingsRepository(
         state.update { it.copy(hapticsEnabled = enabled) }
     }
 
+    override suspend fun setSoundsEnabled(enabled: Boolean) {
+        state.update { it.copy(soundsEnabled = enabled) }
+    }
+
     override suspend fun setLabName(name: String) {
         state.update { it.copy(lab = it.lab.copy(name = LabIdentity.clean(name))) }
     }

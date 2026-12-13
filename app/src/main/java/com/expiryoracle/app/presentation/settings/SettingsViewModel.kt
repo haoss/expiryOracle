@@ -21,7 +21,8 @@ data class SettingsUiState(
     val selectedLanguage: AppLanguage = AppLanguage.ENGLISH,
     val pendingLanguage: AppLanguage? = null,
     val hapticsEnabled: Boolean = true,
-    val hapticsSupported: Boolean = true
+    val hapticsSupported: Boolean = true,
+    val soundsEnabled: Boolean = false
 )
 
 /** What the user is typing for the laboratory, and what is already saved. */
@@ -66,7 +67,8 @@ class SettingsViewModel(
             selectedLanguage = effectiveLanguage,
             pendingLanguage = pendingLanguage,
             hapticsEnabled = settings.hapticsEnabled,
-            hapticsSupported = hapticsAvailability.hasVibrator
+            hapticsSupported = hapticsAvailability.hasVibrator,
+            soundsEnabled = settings.soundsEnabled
         )
     }.stateIn(
         scope = viewModelScope,
@@ -112,6 +114,12 @@ class SettingsViewModel(
         viewModelScope.launch {
             settingsRepository.setLabName(lab.name)
             settingsRepository.setOperatorTitle(lab.operatorTitle)
+        }
+    }
+
+    fun onSoundsToggled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setSoundsEnabled(enabled)
         }
     }
 

@@ -149,7 +149,7 @@
     <string name="home_premium">Support the project</string>
     <string name="premium_title">Support</string>
     <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing</string>
     <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Support for %1$s</string>
@@ -395,4 +395,9 @@
         <item>Calibration error: the oracle is now the one being examined.</item>
         <item>Golden reading. Frame it, then pretend it was intentional.</item>
     </string-array>
+    <!-- Instrument sounds (Premium 2) -->
+    <string name="settings_sounds_section">Instrument sounds</string>
+    <string name="settings_sounds_title">Sounds</string>
+    <string name="settings_sounds_subtitle">Warm-up hum, shutter beep and report printing. Silent when your phone is muted.</string>
+    <string name="settings_sounds_locked">The instrument can hum, beep and print. Unlock the sounds with Support.</string>
 </resources>

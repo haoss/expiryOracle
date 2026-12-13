@@ -7,6 +7,7 @@ import com.expiryoracle.app.core.camera.BitmapFrameAnalyzer
 import com.expiryoracle.app.core.camera.CameraController
 import com.expiryoracle.app.core.haptics.HapticsController
 import com.expiryoracle.app.core.privacy.PrivacyManager
+import com.expiryoracle.app.core.sound.SoundController
 import com.expiryoracle.app.data.entitlement.PlayEntitlementRepository
 import com.expiryoracle.app.data.localization.AppCompatLocaleController
 import com.expiryoracle.app.data.preferences.DataStoreExhibitJournalRepository
@@ -42,6 +43,10 @@ class AppContainer(context: Context) {
 
     val hapticsController: HapticsController by lazy {
         HapticsController(appContext)
+    }
+
+    val soundController: SoundController by lazy {
+        SoundController(appContext)
     }
 
     val localeController: LocaleController by lazy {

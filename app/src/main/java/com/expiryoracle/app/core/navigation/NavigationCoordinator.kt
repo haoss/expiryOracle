@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import com.expiryoracle.app.R
 import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
+import com.expiryoracle.app.core.sound.OracleSound
 import com.expiryoracle.app.domain.entitlement.FeatureId
 import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.domain.settings.LabIdentity
@@ -41,6 +42,15 @@ fun NavigationCoordinator(
     appContainer: AppContainer,
     navController: NavHostController = rememberNavController()
 ) {
+    // Sounds play only with the Settings switch on and the Support purchase owned.
+    val appSettings by appContainer.settingsRepository.settingsFlow
+        .collectAsStateWithLifecycle(initialValue = UserSettings())
+    val appPremium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+    LaunchedEffect(appSettings.soundsEnabled, appPremium) {
+        appContainer.soundController.enabled = appSettings.soundsEnabled &&
+            appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_SOUNDS)
+    }
+
     NavHost(
         navController = navController,
         startDestination = OracleRoutes.HOME
@@ -95,6 +105,7 @@ fun NavigationCoordinator(
                 viewModel = scannerViewModel,
                 cameraController = appContainer.cameraController,
                 hapticsController = appContainer.hapticsController,
+                soundController = appContainer.soundController,
                 hasUnstableSignalNotice = { appContainer.scanSessionHolder.consumeUnstableSignalNotice() },
                 onBack = { navController.popBackStack(OracleRoutes.HOME, inclusive = false) },
                 onOpenOutdatedImage = { navController.navigate(OracleRoutes.OUTDATED_IMAGE) },
@@ -131,6 +142,7 @@ fun NavigationCoordinator(
             AnalysisScreen(
                 viewModel = analysisViewModel,
                 hapticsController = appContainer.hapticsController,
+                soundController = appContainer.soundController,
                 onBackToScanner = {
                     navController.popBackStack(OracleRoutes.SCANNER, inclusive = false)
                 },
@@ -196,9 +208,14 @@ fun NavigationCoordinator(
             val labUnlocked = remember(premium) {
                 appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CUSTOM_LAB)
             }
+            val soundsUnlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_SOUNDS)
+            }
             SettingsScreen(
                 viewModel = settingsViewModel,
                 labUnlocked = labUnlocked,
+                soundsUnlocked = soundsUnlocked,
+                onPreviewSound = { appContainer.soundController.preview(OracleSound.SHUTTER) },
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onBack = { navController.popBackStack() },
                 onSessionReset = {

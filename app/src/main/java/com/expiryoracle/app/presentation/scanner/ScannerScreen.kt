@@ -64,6 +64,8 @@ import com.expiryoracle.app.R
 import com.expiryoracle.app.core.camera.CameraController
 import com.expiryoracle.app.core.camera.CameraErrorReason
 import com.expiryoracle.app.core.haptics.HapticsController
+import com.expiryoracle.app.core.sound.OracleSound
+import com.expiryoracle.app.core.sound.SoundController
 import com.expiryoracle.app.core.permissions.CameraPermissionManager
 import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.domain.scan.CircleGeometry
@@ -89,6 +91,7 @@ fun ScannerScreen(
     viewModel: ScannerViewModel,
     cameraController: CameraController,
     hapticsController: HapticsController,
+    soundController: SoundController,
     hasUnstableSignalNotice: () -> Boolean = { false },
     objectPack: ObjectPack,
     packsUnlocked: Boolean,
@@ -200,6 +203,7 @@ fun ScannerScreen(
                             onCaptured = {
                                 if (viewModel.onCaptureSucceeded()) {
                                     hapticsController.performShutterPulse(view, latestUiState.hapticsEnabled)
+                                    soundController.play(OracleSound.SHUTTER)
                                     onProceedToAnalysis()
                                 }
                             },

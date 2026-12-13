@@ -63,6 +63,8 @@ import kotlinx.coroutines.launch
 fun SettingsScreen(
     viewModel: SettingsViewModel,
     labUnlocked: Boolean,
+    soundsUnlocked: Boolean,
+    onPreviewSound: () -> Unit,
     onOpenPremium: () -> Unit,
     onBack: () -> Unit,
     onSessionReset: () -> Unit
@@ -147,6 +149,16 @@ fun SettingsScreen(
                 }
             }
 
+            SoundsPanel(
+                unlocked = soundsUnlocked,
+                enabled = uiState.soundsEnabled,
+                onToggle = { enabled ->
+                    viewModel.onSoundsToggled(enabled)
+                    if (enabled) onPreviewSound()
+                },
+                onOpenPremium = onOpenPremium
+            )
+
             LabPanel(
                 unlocked = labUnlocked,
                 draft = labDraft,
@@ -193,6 +205,63 @@ fun SettingsScreen(
                         )
                     }
                 }
+            )
+        }
+    }
+}
+
+@Composable
+private fun SoundsPanel(
+    unlocked: Boolean,
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit,
+    onOpenPremium: () -> Unit
+) {
+    DiagnosticPanel {
+        Text(
+            text = stringResource(R.string.settings_sounds_section),
+            style = MaterialTheme.typography.labelLarge,
+            color = OracleTeal
+        )
+        if (!unlocked) {
+            Text(
+                text = stringResource(R.string.settings_sounds_locked),
+                style = MaterialTheme.typography.bodyMedium,
+                color = OracleTextSecondary
+            )
+            DiagnosticOutlinedButton(
+                text = stringResource(R.string.certificate_unlock),
+                onClick = onOpenPremium,
+                modifier = Modifier.fillMaxWidth()
+            )
+            return@DiagnosticPanel
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(end = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.settings_sounds_title),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = OracleTextPrimary
+                )
+                Text(
+                    text = stringResource(R.string.settings_sounds_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = OracleTextSecondary
+                )
+            }
+            Switch(
+                checked = enabled,
+                onCheckedChange = onToggle,
+                colors = SwitchDefaults.colors(checkedThumbColor = OracleTeal)
             )
         }
     }

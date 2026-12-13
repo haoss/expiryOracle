@@ -15,7 +15,8 @@ enum class FeatureId(val stableKey: String) {
     PREMIUM_CARD_CERTIFICATE("premium_card_certificate"),
     PREMIUM_CARD_LABEL("premium_card_label"),
     PREMIUM_RESULT_COLLECTION_OBJECTS("premium_result_collection_objects"),
-    PREMIUM_CUSTOM_LAB("premium_custom_lab")
+    PREMIUM_CUSTOM_LAB("premium_custom_lab"),
+    PREMIUM_SOUNDS("premium_sounds")
 }
 
 /**
