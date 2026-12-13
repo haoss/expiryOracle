@@ -153,6 +153,13 @@ fun ScannerScreen(
                         resumeBindTick++
                     } else if (granted && currentState == ScannerState.CAMERA_ACTIVE) {
                         resumeBindTick++
+                    } else if (currentState == ScannerState.ANALYZING) {
+                        // Back from analysis without this screen being recreated:
+                        // the move to CAMERA_ACTIVE binds the camera again.
+                        viewModel.onReturnedFromAnalysis(
+                            permissionGranted = granted,
+                            unstableSignal = hasUnstableSignalNotice()
+                        )
                     }
                 }
                 Lifecycle.Event.ON_PAUSE -> {
