@@ -157,4 +157,17 @@
     <string name="premium_pending">Платёж обрабатывается. Premium откроется после подтверждения.</string>
     <string name="premium_unavailable">Магазин сейчас недоступен. Бесплатное сканирование работает как обычно.</string>
     <string name="premium_nothing_to_restore">Прошлых покупок не найдено.</string>
+
+    <!-- Certificate card -->
+    <string name="card_type_report">Отчёт</string>
+    <string name="card_type_certificate">Свидетельство</string>
+    <string name="certificate_title">СВИДЕТЕЛЬСТВО О ГОДНОСТИ</string>
+    <string name="certificate_subtitle">Целиком вымышлено. Нигде не действует.</string>
+    <string name="certificate_number">№ %1$s</string>
+    <string name="certificate_issued">Выдано %1$s</string>
+    <string name="certificate_body">Предъявленный объект обследован и признан в меру загадочным.</string>
+    <string name="certificate_signature">Главный оракул</string>
+    <string name="certificate_seal">НИГДЕ НЕ\nДЕЙСТВУЕТ</string>
+    <string name="certificate_sample">ОБРАЗЕЦ</string>
+    <string name="certificate_unlock">Открыть в Premium</string>
 </resources>

@@ -157,4 +157,17 @@
     <string name="premium_pending">Payment is being processed. Premium unlocks once it is confirmed.</string>
     <string name="premium_unavailable">The store is unavailable right now. Free scanning works as usual.</string>
     <string name="premium_nothing_to_restore">No previous purchase found.</string>
+
+    <!-- Certificate card -->
+    <string name="card_type_report">Report</string>
+    <string name="card_type_certificate">Certificate</string>
+    <string name="certificate_title">CERTIFICATE OF FITNESS</string>
+    <string name="certificate_subtitle">Entirely fictional. Valid nowhere.</string>
+    <string name="certificate_number">No. %1$s</string>
+    <string name="certificate_issued">Issued %1$s</string>
+    <string name="certificate_body">The presented object has been examined and found suitably mysterious.</string>
+    <string name="certificate_signature">Chief Oracle</string>
+    <string name="certificate_seal">VALID\nNOWHERE</string>
+    <string name="certificate_sample">SAMPLE</string>
+    <string name="certificate_unlock">Unlock in Premium</string>
 </resources>

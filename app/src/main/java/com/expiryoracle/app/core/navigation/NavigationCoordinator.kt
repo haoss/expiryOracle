@@ -14,6 +14,7 @@ import androidx.navigation.compose.rememberNavController
 import com.expiryoracle.app.R
 import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
+import com.expiryoracle.app.domain.entitlement.PremiumStatus
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
@@ -117,8 +118,13 @@ fun NavigationCoordinator(
 
         composable(OracleRoutes.RESULT) {
             val activeResult by appContainer.scanSessionHolder.activeResult.collectAsStateWithLifecycle()
+            // Collected so the screen updates as soon as a purchase completes.
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val certificateUnlocked = premium.status == PremiumStatus.OWNED
             ResultScreen(
                 scanResult = activeResult,
+                certificateUnlocked = certificateUnlocked,
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onScanAgain = {
                     appContainer.scanSessionHolder.clearResult()
                     navController.navigate(OracleRoutes.SCANNER) {
