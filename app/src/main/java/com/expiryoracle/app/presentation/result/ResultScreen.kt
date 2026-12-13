@@ -55,13 +55,14 @@ import com.expiryoracle.app.presentation.theme.OracleTeal
 import com.expiryoracle.app.presentation.theme.OracleTealMuted
 import com.expiryoracle.app.presentation.theme.OracleTextPrimary
 import com.expiryoracle.app.presentation.theme.OracleTextSecondary
+import kotlin.random.Random
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ResultScreen(
     scanResult: ScanResult?,
-    certificateUnlocked: Boolean,
+    premiumUnlocked: Boolean,
     onOpenPremium: () -> Unit,
     onScanAgain: () -> Unit,
     onBackHome: () -> Unit
@@ -88,7 +89,8 @@ fun ResultScreen(
     // Saveable so both survive a visit to the Premium screen and back.
     var cardType by rememberSaveable { mutableStateOf(ResultCardType.REPORT) }
     val certificateNumber = rememberSaveable { newCertificateNumber() }
-    val isSampleOnly = cardType == ResultCardType.CERTIFICATE && !certificateUnlocked
+    val labelSeed = rememberSaveable { Random.nextInt() }
+    val isSampleOnly = cardType != ResultCardType.REPORT && !premiumUnlocked
 
     val explanations = stringArrayResource(R.array.result_explanations)
     val conclusions = stringArrayResource(R.array.result_conclusions)
@@ -167,8 +169,10 @@ fun ResultScreen(
                             confidenceText = confidenceValueText,
                             potentialText = potentialIndexText,
                             conclusionText = conclusionText,
-                            isSample = !certificateUnlocked
+                            isSample = isSampleOnly
                         )
+                    } else if (cardType == ResultCardType.LABEL) {
+                        LabelCard(seed = labelSeed, isSample = isSampleOnly)
                     } else {
                         DiagnosticBadge(text = stringResource(R.string.result_module_header))
 

@@ -120,10 +120,10 @@ fun NavigationCoordinator(
             val activeResult by appContainer.scanSessionHolder.activeResult.collectAsStateWithLifecycle()
             // Collected so the screen updates as soon as a purchase completes.
             val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
-            val certificateUnlocked = premium.status == PremiumStatus.OWNED
+            val premiumUnlocked = premium.status == PremiumStatus.OWNED
             ResultScreen(
                 scanResult = activeResult,
-                certificateUnlocked = certificateUnlocked,
+                premiumUnlocked = premiumUnlocked,
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onScanAgain = {
                     appContainer.scanSessionHolder.clearResult()

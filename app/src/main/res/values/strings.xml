@@ -170,4 +170,79 @@
     <string name="certificate_seal">VALID\nNOWHERE</string>
     <string name="certificate_sample">SAMPLE</string>
     <string name="certificate_unlock">Unlock in Premium</string>
+
+    <!-- Label card -->
+    <string name="card_type_label">Label</string>
+    <string name="label_header">PRODUCT OF THE ORACLE // NOT FOR CONSUMPTION</string>
+    <string name="label_object_unknown">Object of unknown nature</string>
+    <string name="label_composition_title">Composition</string>
+    <string name="label_storage_title">Storage conditions</string>
+    <string name="label_best_before_title">Best before</string>
+    <string name="label_barcode_caption">NOT A REAL BARCODE</string>
+    <string-array name="label_compositions">
+        <item>Curiosity, bubble wrap and a pinch of doubt</item>
+        <item>Pure suspicion with natural identical confidence</item>
+        <item>Dust of ancient drawers, traces of optimism</item>
+        <item>Concentrated Monday, diluted with tea</item>
+        <item>Refined mystery and unrefined enthusiasm</item>
+        <item>One whole enigma, no added logic</item>
+        <item>Fermented plans and dried promises</item>
+        <item>Static electricity and good intentions</item>
+        <item>Extract of “I will do it later”</item>
+        <item>Crumbs of unknown origin, premium grade</item>
+        <item>Hand-picked awkward pauses</item>
+        <item>Condensed common sense (trace amounts)</item>
+        <item>Artificial importance, natural shine</item>
+        <item>Leftover applause and a loose screw</item>
+        <item>Cosmic background noise, salted</item>
+        <item>Stabilised chaos with a hint of order</item>
+        <item>Instructions nobody has read</item>
+        <item>Wild guesses, pasteurised</item>
+        <item>Organic puzzlement and a paper clip</item>
+        <item>Essence of a meeting that could have been a message</item>
+    </string-array>
+    <string-array name="label_storage">
+        <item>Keep away from Mondays</item>
+        <item>Store in a dramatic pose</item>
+        <item>Do not shake, it takes offence</item>
+        <item>Keep dry, especially the humour</item>
+        <item>Protect from direct questions</item>
+        <item>Compliment at least once a week</item>
+        <item>Do not leave alone with the kettle</item>
+        <item>Store next to other mysteries</item>
+        <item>Avoid contact with spreadsheets</item>
+        <item>Keep out of reach of serious people</item>
+        <item>Turn over if it starts giving advice</item>
+        <item>Cover with a cloth during arguments</item>
+        <item>Do not feed after the meeting</item>
+        <item>Keep at room temperature and room opinion</item>
+        <item>Refrigerate only the ambitions</item>
+        <item>Do not expose to motivational posters</item>
+        <item>Store upright, feelings sideways</item>
+        <item>Air out after contact with deadlines</item>
+        <item>Keep the remote at a respectful distance</item>
+        <item>If it blinks, pretend you did not see</item>
+    </string-array>
+    <string-array name="label_best_before">
+        <item>next Monday, squared</item>
+        <item>the second Thursday of never</item>
+        <item>the kettle says otherwise</item>
+        <item>the sofa files a complaint</item>
+        <item>cats learn to apologise</item>
+        <item>the printer works first try</item>
+        <item>somebody finds the other sock</item>
+        <item>the meeting ends on time</item>
+        <item>the fridge light confesses</item>
+        <item>the last biscuit changes its mind</item>
+        <item>pigeons approve the budget</item>
+        <item>the elevator music gets a sequel</item>
+        <item>the moon asks for the receipt</item>
+        <item>the remote returns voluntarily</item>
+        <item>the Wi-Fi feels appreciated</item>
+        <item>a spoon is elected chairperson</item>
+        <item>the plant finishes its novel</item>
+        <item>Friday arrives twice in a row</item>
+        <item>the universe updates its terms</item>
+        <item>someone reads the manual to the end</item>
+    </string-array>
 </resources>

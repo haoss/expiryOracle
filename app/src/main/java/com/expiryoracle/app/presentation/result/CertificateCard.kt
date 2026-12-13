@@ -138,22 +138,7 @@ fun CertificateCard(
             }
         }
 
-        if (isSample) {
-            Column(
-                modifier = Modifier.matchParentSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.SpaceEvenly
-            ) {
-                repeat(3) {
-                    Text(
-                        text = stringResource(R.string.certificate_sample),
-                        style = MaterialTheme.typography.displaySmall,
-                        color = OracleAmber.copy(alpha = 0.45f),
-                        modifier = Modifier.rotate(-24f)
-                    )
-                }
-            }
-        }
+        if (isSample) SampleWatermark()
     }
 }
 
