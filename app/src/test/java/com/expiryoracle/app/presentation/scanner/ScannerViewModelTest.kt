@@ -132,4 +132,35 @@ class ScannerViewModelTest {
         assertFalse(viewModel.uiState.value.showCaptureFlash)
         assertFalse(viewModel.onCaptureSucceeded())
     }
+
+    @Test
+    fun returningFromAnalysisWithUnstableSignalRestartsCamera() = runTest {
+        val viewModel = ScannerViewModel(FakeSettingsRepository(), PrivacyManager())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+        viewModel.onPermissionEvaluated(true)
+        viewModel.onCameraReady()
+        assertTrue(viewModel.tryBeginCapture())
+        assertTrue(viewModel.onCaptureSucceeded())
+        viewModel.onPaused()
+
+        assertTrue(viewModel.onReturnedFromAnalysis(permissionGranted = true, unstableSignal = true))
+        val state = viewModel.uiState.value
+        assertEquals(ScannerState.CAMERA_ACTIVE, state.scannerState)
+        assertTrue(state.showUnstableSignalNotice)
+
+        // The camera reports ready again, so the shutter works.
+        viewModel.onCameraReady()
+        assertTrue(viewModel.tryBeginCapture())
+    }
+
+    @Test
+    fun returningFromAnalysisIsIgnoredOutsideAnalysis() = runTest {
+        val viewModel = ScannerViewModel(FakeSettingsRepository(), PrivacyManager())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
+
+        viewModel.onPermissionEvaluated(true)
+        assertFalse(viewModel.onReturnedFromAnalysis(permissionGranted = true, unstableSignal = true))
+        assertFalse(viewModel.uiState.value.showUnstableSignalNotice)
+    }
 }

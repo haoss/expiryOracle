@@ -171,6 +171,30 @@ class ScannerViewModel(
         return true
     }
 
+    /**
+     * The scanner is visible again while still marked ANALYZING. This happens when
+     * analysis rejects the frame so quickly (e.g. a dark table) that the scanner never
+     * left the screen, so its start-up code did not run again. Restart the camera and
+     * show the unstable-signal notice if analysis sent us back for that reason.
+     * Returns true if the state was changed.
+     */
+    fun onReturnedFromAnalysis(permissionGranted: Boolean, unstableSignal: Boolean): Boolean {
+        if (internalState.value.scannerState != ScannerState.ANALYZING) return false
+        internalState.update {
+            it.copy(
+                scannerState = if (permissionGranted) {
+                    ScannerState.CAMERA_ACTIVE
+                } else {
+                    ScannerState.CAMERA_PERMISSION_REQUIRED
+                },
+                isCameraReady = false,
+                showCaptureFlash = false,
+                showUnstableSignalNotice = unstableSignal || it.showUnstableSignalNotice
+            )
+        }
+        return true
+    }
+
     fun onUnstableSignalReturned() {
         internalState.update {
             it.copy(showUnstableSignalNotice = true)
