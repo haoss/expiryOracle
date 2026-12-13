@@ -19,6 +19,9 @@ Key Features:
 • Shareable PNG result card (strictly without your camera photo)
 • 100% offline — no internet permission, no accounts, no cloud uploads
 
+Optional Support (one-time purchase, no subscription):
+Enjoying the Oracle? Support the author of this first app and unlock extras as a thank-you: a Certificate of Fitness card, a "Best before" label card and verdict packs for a cat, an office chair, a sandwich and a TV remote. Scanning and the diagnostic report stay free. The extras are entertainment only and do not make the results any more accurate.
+
 Privacy & Disclaimer:
 Expiry Oracle is an entertainment simulation only. It is not a medical device and does not analyze health, anatomy, age, or real life expectancy. All camera frames are processed strictly in device RAM and immediately discarded.
 ```
@@ -41,6 +44,9 @@ Expiry Oracle — сатирическая пародия на серьёзно�
 • 16 адаптированных шуточных объяснений и заключений (EN / RU / UK)
 • Шеринг карточкой результата (PNG) без исходного фото камеры
 • 100% оффлайн — без доступа к интернету, без регистрации и без сохранения снимков
+
+Поддержка (разовая покупка, без подписки):
+Нравится Оракул? Поддержите автора с его первым приложением и получите в благодарность дополнения: карточку «Свидетельство о годности», этикетку «Годен до» и наборы вердиктов для кота, офисного стула, бутерброда и пульта. Сканирование и диагностический отчёт остаются бесплатными. Дополнения развлекательные и точность не повышают.
 
 Предупреждение и приватность:
 Expiry Oracle — это исключительно развлекательная симуляция. Приложение не является медицинским продуктом и не определяет состояние здоровья, анатомию, возраст или реальную продолжительность жизни. Кадры обрабатываются только в оперативной памяти и сразу удаляются.
@@ -65,6 +71,9 @@ Expiry Oracle — сатирична пародія на серйозне мед
 • Шеринг карткою результату (PNG) без вихідного фото камери
 • 100% офлайн — без доступу до інтернету, без реєстрації та без збереження знімків
 
+Підтримка (разова покупка, без підписки):
+Подобається Оракул? Підтримайте автора з його першим застосунком і отримайте на знак подяки доповнення: картку «Свідоцтво про придатність», етикетку «Придатний до» та набори вердиктів для кота, офісного стільця, бутерброда й пульта. Сканування та діагностичний звіт залишаються безкоштовними. Доповнення розважальні й точність не підвищують.
+
 Попередження та приватність:
 Expiry Oracle — це виключно розважальна симуляція. Застосунок не є медичним продуктом і не визначає стан здоров’я, анатомію, вік або реальну тривалість життя. Кадри обробляються лише в оперативній пам’яті та одразу видаляються.
 ```
@@ -78,6 +87,7 @@ Expiry Oracle — це виключно розважальна симуляці�
    - URL will be: `https://haoss.github.io/expiryOracle/privacy-policy.html`
 2. **Data Safety:**
    - *Does your app collect or share any of the required user data types?* → **No** (all processing is ephemeral in RAM; `INTERNET` permission is not present).
+   - The Support purchase is processed by Google Play. The app only asks the Google Play app on the device whether the purchase exists and sends nothing itself, so purchase history is not declared as collected by the app.
 3. **App Access / Ads:**
    - All functionality available without special access (no login).
    - *Contains ads?* → **No**.
@@ -85,7 +95,8 @@ Expiry Oracle — це виключно розважальна симуляці�
    - Select **No / Not a medical or health app** (purely entertainment/satire; does not make medical claims).
 5. **Content Rating (IARC):**
    - Category: Entertainment / Utility.
-   - No violence, no sexual content, no user-generated content sharing to a public feed, no in-app purchases, no location sharing.
+   - No violence, no sexual content, no user-generated content sharing to a public feed, no location sharing.
+   - **In-app purchases: Yes** — one optional one-time purchase of digital content (Support unlock). Update the questionnaire before releasing the Support build.
 6. **Graphic Assets Required in Console:**
    - **App icon:** `512 × 512 px` PNG (can export from `design/icon/expiry_oracle_master.png`).
    - **Feature graphic:** `1024 × 500 px` PNG/JPG.

@@ -143,7 +143,7 @@
     <string name="about_disclaimer_title">Entertainment Disclaimer</string>
     <string name="about_disclaimer_body">This application is not a medical device. It does not analyze health, anatomy, age, or real life expectancy. All numbers and conclusions are fictional.</string>
     <string name="about_privacy_title">Privacy Guarantee</string>
-    <string name="about_privacy_body">• No internet permission — 100% offline.\n• Photos are processed strictly in RAM and discarded immediately.\n• Nothing is saved to your gallery or sent to any server.</string>
+    <string name="about_privacy_body">• No internet permission — 100% offline.\n• Photos are processed strictly in RAM and discarded immediately.\n• Nothing is saved to your gallery or sent to any server.\n• Optional Support is processed by Google Play: the app never sees your payment details.</string>
 
     <!-- Premium -->
     <string name="home_premium">Support the project</string>
