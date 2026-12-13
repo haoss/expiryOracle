@@ -64,6 +64,7 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     labUnlocked: Boolean,
     soundsUnlocked: Boolean,
+    ritualUnlocked: Boolean,
     onPreviewSound: () -> Unit,
     onOpenPremium: () -> Unit,
     onBack: () -> Unit,
@@ -149,13 +150,28 @@ fun SettingsScreen(
                 }
             }
 
-            SoundsPanel(
+            PremiumTogglePanel(
+                section = stringResource(R.string.settings_sounds_section),
+                title = stringResource(R.string.settings_sounds_title),
+                subtitle = stringResource(R.string.settings_sounds_subtitle),
+                lockedText = stringResource(R.string.settings_sounds_locked),
                 unlocked = soundsUnlocked,
                 enabled = uiState.soundsEnabled,
                 onToggle = { enabled ->
                     viewModel.onSoundsToggled(enabled)
                     if (enabled) onPreviewSound()
                 },
+                onOpenPremium = onOpenPremium
+            )
+
+            PremiumTogglePanel(
+                section = stringResource(R.string.settings_ritual_section),
+                title = stringResource(R.string.settings_ritual_title),
+                subtitle = stringResource(R.string.settings_ritual_subtitle),
+                lockedText = stringResource(R.string.settings_ritual_locked),
+                unlocked = ritualUnlocked,
+                enabled = uiState.ritualEnabled,
+                onToggle = viewModel::onRitualToggled,
                 onOpenPremium = onOpenPremium
             )
 
@@ -211,7 +227,11 @@ fun SettingsScreen(
 }
 
 @Composable
-private fun SoundsPanel(
+private fun PremiumTogglePanel(
+    section: String,
+    title: String,
+    subtitle: String,
+    lockedText: String,
     unlocked: Boolean,
     enabled: Boolean,
     onToggle: (Boolean) -> Unit,
@@ -219,13 +239,13 @@ private fun SoundsPanel(
 ) {
     DiagnosticPanel {
         Text(
-            text = stringResource(R.string.settings_sounds_section),
+            text = section,
             style = MaterialTheme.typography.labelLarge,
             color = OracleTeal
         )
         if (!unlocked) {
             Text(
-                text = stringResource(R.string.settings_sounds_locked),
+                text = lockedText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = OracleTextSecondary
             )
@@ -248,12 +268,12 @@ private fun SoundsPanel(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = stringResource(R.string.settings_sounds_title),
+                    text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     color = OracleTextPrimary
                 )
                 Text(
-                    text = stringResource(R.string.settings_sounds_subtitle),
+                    text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
                     color = OracleTextSecondary
                 )

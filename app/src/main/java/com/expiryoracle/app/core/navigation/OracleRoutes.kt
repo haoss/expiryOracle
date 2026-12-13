@@ -16,4 +16,5 @@ object OracleRoutes {
     const val APPEAL = "appeal"
     const val GAMES = "games"
     const val DUEL = "duel"
+    const val CALIBRATION = "calibration"
 }

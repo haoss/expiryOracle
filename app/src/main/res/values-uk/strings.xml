@@ -149,7 +149,7 @@
     <string name="home_premium">Підтримати проєкт</string>
     <string name="premium_title">Підтримка</string>
     <string name="premium_intro">Подобається Оракул? Підтримайте розробку. На знак подяки відкриються додаткові розважальні функції. Точність вони не підвищують — її немає.</string>
-    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках\n• Журнал рідкісних експонатів\n• Звуки приладу: прогрів, писк і друк\n• Апеляція до оракула на будь-який результат\n• Ігри оракула: дуель предметів</string>
+    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках\n• Журнал рідкісних експонатів\n• Звуки приладу: прогрів, писк і друк\n• Апеляція до оракула на будь-який результат\n• Ігри оракула: дуель предметів\n• Ритуал калібрування перед сканом</string>
     <string name="premium_one_time">Разовий платіж, без підписки.</string>
     <string name="premium_support">Ви підтримуєте автора з його першим застосунком і надихаєте на серйозніші проєкти.</string>
     <string name="premium_buy">Підтримати за %1$s</string>
@@ -496,4 +496,23 @@
         <item>Охоронець понеділка: %1$s. Вітати не заведено.</item>
         <item>Понеділок довірено: %1$s. Будильник повідомлено.</item>
     </string-array>
+    <!-- Calibration ritual (Premium 3) -->
+    <string name="settings_ritual_section">Ритуал калібрування</string>
+    <string name="settings_ritual_title">Ритуал перед сканом</string>
+    <string name="settings_ritual_subtitle">Прогрів квантового датчика перед «Почати діагностику». Можна пропустити, на результат не впливає.</string>
+    <string name="settings_ritual_locked">Перед кожним сканом прилад може попросити прогріти квантовий датчик. Відкривається за підтримку.</string>
+    <string name="ritual_title">Ритуал калібрування</string>
+    <string name="ritual_intro">Прогрійте квантовий датчик: натискайте на нього. Без натискань він холоне.</string>
+    <string name="ritual_locked">Ритуал відкривається за підтримку. Скан чудово працює і без нього.</string>
+    <string name="ritual_to_scanner">Перейти до сканера</string>
+    <string name="ritual_sensor_label">ПРОГРІВ ДАТЧИКА</string>
+    <string name="ritual_sensor_description">Квантовий датчик, прогрів %1$d відсотків. Натисніть, щоб прогріти.</string>
+    <string name="ritual_stage_cold">Датчик холодний. Кванти сплять.</string>
+    <string name="ritual_stage_waking">Кванти прокидаються й потягуються.</string>
+    <string name="ritual_stage_almost">Майже прогрітий. Не зупиняйтеся.</string>
+    <string name="ritual_stage_ready">Датчик відкалібровано. Оракул готовий.</string>
+    <string name="ritual_skip">Пропустити</string>
+    <string name="ritual_note">Ритуал не впливає на результат.</string>
+    <string name="games_ritual_rules">Прогрів квантового датчика на 5–10 секунд перед сканом з головного екрана. Вмикається й вимикається в налаштуваннях.</string>
+    <string name="games_ritual_try">Спробувати</string>
 </resources>

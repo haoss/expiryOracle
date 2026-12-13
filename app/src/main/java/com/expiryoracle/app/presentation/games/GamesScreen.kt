@@ -27,6 +27,7 @@ import com.expiryoracle.app.presentation.theme.OracleTextSecondary
 fun GamesScreen(
     unlocked: Boolean,
     onOpenDuel: () -> Unit,
+    onTryRitual: () -> Unit,
     onStartNormalScan: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -61,6 +62,14 @@ fun GamesScreen(
                 note = if (unlocked) null else stringResource(R.string.games_needs_support),
                 action = stringResource(R.string.games_appeal_start),
                 onAction = onStartNormalScan
+            )
+
+            GameTile(
+                title = stringResource(R.string.ritual_title),
+                rules = stringResource(R.string.games_ritual_rules),
+                note = if (unlocked) null else stringResource(R.string.games_needs_support),
+                action = stringResource(R.string.games_ritual_try),
+                onAction = onTryRitual
             )
         }
     }

@@ -18,7 +18,8 @@ enum class FeatureId(val stableKey: String) {
     PREMIUM_CUSTOM_LAB("premium_custom_lab"),
     PREMIUM_SOUNDS("premium_sounds"),
     PREMIUM_GAME_APPEAL("premium_game_appeal"),
-    PREMIUM_GAME_DUEL("premium_game_duel")
+    PREMIUM_GAME_DUEL("premium_game_duel"),
+    PREMIUM_CALIBRATION_RITUAL("premium_calibration_ritual")
 }
 
 /**

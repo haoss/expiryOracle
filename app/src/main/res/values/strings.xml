@@ -149,7 +149,7 @@
     <string name="home_premium">Support the project</string>
     <string name="premium_title">Support</string>
     <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing\n• Appeal to the oracle on any result\n• Oracle games: item duel</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards\n• Exhibit journal of rare verdicts\n• Instrument sounds: warm-up, beeps and printing\n• Appeal to the oracle on any result\n• Oracle games: item duel\n• Calibration ritual before a scan</string>
     <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Support for %1$s</string>
@@ -497,4 +497,23 @@
         <item>Keeper of Monday: %1$s. Congratulations are not customary.</item>
         <item>Monday is entrusted to %1$s. The alarm clock has been notified.</item>
     </string-array>
+    <!-- Calibration ritual (Premium 3) -->
+    <string name="settings_ritual_section">Calibration ritual</string>
+    <string name="settings_ritual_title">Ritual before a scan</string>
+    <string name="settings_ritual_subtitle">Warm up the quantum sensor before “Start Diagnostics”. Skippable, does not affect the result.</string>
+    <string name="settings_ritual_locked">Before each scan the instrument can ask you to warm up its quantum sensor. Opens with Support.</string>
+    <string name="ritual_title">Calibration ritual</string>
+    <string name="ritual_intro">Warm up the quantum sensor: tap it. Left alone, it cools down.</string>
+    <string name="ritual_locked">The ritual opens with Support. The scan works fine without it.</string>
+    <string name="ritual_to_scanner">Go to the scanner</string>
+    <string name="ritual_sensor_label">SENSOR WARMTH</string>
+    <string name="ritual_sensor_description">Quantum sensor, warmth %1$d percent. Tap to warm it up.</string>
+    <string name="ritual_stage_cold">The sensor is cold. Quanta are asleep.</string>
+    <string name="ritual_stage_waking">Quanta are waking up and stretching.</string>
+    <string name="ritual_stage_almost">Almost warm. Do not stop now.</string>
+    <string name="ritual_stage_ready">Sensor calibrated. The oracle is ready.</string>
+    <string name="ritual_skip">Skip</string>
+    <string name="ritual_note">The ritual does not affect the result.</string>
+    <string name="games_ritual_rules">A 5–10 second warm-up of the quantum sensor before a scan from Home. Turned on or off in Settings.</string>
+    <string name="games_ritual_try">Try it</string>
 </resources>

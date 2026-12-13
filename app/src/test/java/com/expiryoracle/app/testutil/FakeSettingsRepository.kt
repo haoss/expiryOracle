@@ -31,6 +31,10 @@ class FakeSettingsRepository(
         state.update { it.copy(soundsEnabled = enabled) }
     }
 
+    override suspend fun setRitualEnabled(enabled: Boolean) {
+        state.update { it.copy(ritualEnabled = enabled) }
+    }
+
     override suspend fun setLabName(name: String) {
         state.update { it.copy(lab = it.lab.copy(name = LabIdentity.clean(name))) }
     }

@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -26,6 +27,7 @@ import com.expiryoracle.app.domain.settings.UserSettings
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
 import com.expiryoracle.app.presentation.appeal.AppealScreen
+import com.expiryoracle.app.presentation.games.CalibrationScreen
 import com.expiryoracle.app.presentation.games.DuelScreen
 import com.expiryoracle.app.presentation.games.GamesScreen
 import com.expiryoracle.app.presentation.games.duelName
@@ -73,7 +75,12 @@ fun NavigationCoordinator(
             val homeViewModel: HomeViewModel = viewModel(factory = factory)
             HomeScreen(
                 viewModel = homeViewModel,
-                onStartDiagnostics = { navController.navigate(OracleRoutes.SCANNER) },
+                onStartDiagnostics = {
+                    // The calibration ritual (Premium, switchable) comes before the scanner.
+                    val ritual = appSettings.ritualEnabled && appContainer.entitlementRepository
+                        .isFeatureAvailable(FeatureId.PREMIUM_CALIBRATION_RITUAL)
+                    navController.navigate(if (ritual) OracleRoutes.CALIBRATION else OracleRoutes.SCANNER)
+                },
                 onOpenSettings = { navController.navigate(OracleRoutes.SETTINGS) },
                 onOpenAbout = { navController.navigate(OracleRoutes.ABOUT) },
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
@@ -247,10 +254,14 @@ fun NavigationCoordinator(
             val soundsUnlocked = remember(premium) {
                 appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_SOUNDS)
             }
+            val ritualUnlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CALIBRATION_RITUAL)
+            }
             SettingsScreen(
                 viewModel = settingsViewModel,
                 labUnlocked = labUnlocked,
                 soundsUnlocked = soundsUnlocked,
+                ritualUnlocked = ritualUnlocked,
                 onPreviewSound = { appContainer.soundController.preview(OracleSound.SHUTTER) },
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onBack = { navController.popBackStack() },
@@ -284,10 +295,39 @@ fun NavigationCoordinator(
             GamesScreen(
                 unlocked = unlocked,
                 onOpenDuel = { navController.navigate(OracleRoutes.DUEL) },
+                onTryRitual = {
+                    appContainer.duelSessionHolder.end()
+                    navController.navigate(OracleRoutes.CALIBRATION)
+                },
                 onStartNormalScan = {
                     appContainer.duelSessionHolder.end()
                     navController.navigate(OracleRoutes.SCANNER)
                 },
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(OracleRoutes.CALIBRATION) {
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val unlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CALIBRATION_RITUAL)
+            }
+            val view = LocalView.current
+            CalibrationScreen(
+                unlocked = unlocked,
+                onTapFeedback = {
+                    appContainer.soundController.play(OracleSound.STAGE_BEEP)
+                    appContainer.hapticsController.performStepTick(view, appSettings.hapticsEnabled)
+                },
+                onFinished = {
+                    // Skip and the automatic finish can both fire; open the scanner once.
+                    if (navController.currentDestination?.route == OracleRoutes.CALIBRATION) {
+                        navController.navigate(OracleRoutes.SCANNER) {
+                            popUpTo(OracleRoutes.CALIBRATION) { inclusive = true }
+                        }
+                    }
+                },
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onBack = { navController.popBackStack() }
             )
         }
