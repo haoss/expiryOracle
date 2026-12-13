@@ -23,7 +23,6 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,6 +50,7 @@ import com.expiryoracle.app.presentation.components.DiagnosticOutlinedButton
 import com.expiryoracle.app.presentation.components.DiagnosticPanel
 import com.expiryoracle.app.presentation.components.DiagnosticPrimaryButton
 import com.expiryoracle.app.presentation.components.DiagnosticTopBar
+import com.expiryoracle.app.presentation.components.oracleSwitchColors
 import com.expiryoracle.app.presentation.theme.OracleAmber
 import com.expiryoracle.app.presentation.theme.OracleSurfaceElevated
 import com.expiryoracle.app.presentation.theme.OracleTeal
@@ -144,7 +144,7 @@ fun SettingsScreen(
                         checked = uiState.hapticsEnabled && uiState.hapticsSupported,
                         onCheckedChange = viewModel::onHapticsToggled,
                         enabled = uiState.hapticsSupported,
-                        colors = SwitchDefaults.colors(checkedThumbColor = OracleTeal)
+                        colors = oracleSwitchColors()
                     )
                 }
             }
@@ -261,7 +261,7 @@ private fun SoundsPanel(
             Switch(
                 checked = enabled,
                 onCheckedChange = onToggle,
-                colors = SwitchDefaults.colors(checkedThumbColor = OracleTeal)
+                colors = oracleSwitchColors()
             )
         }
     }

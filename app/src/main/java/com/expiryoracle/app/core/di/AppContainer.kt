@@ -14,6 +14,7 @@ import com.expiryoracle.app.data.preferences.DataStoreExhibitJournalRepository
 import com.expiryoracle.app.data.preferences.DataStoreSettingsRepository
 import com.expiryoracle.app.domain.analysis.FrameAnalyzer
 import com.expiryoracle.app.domain.entitlement.EntitlementRepository
+import com.expiryoracle.app.domain.game.DuelSessionHolder
 import com.expiryoracle.app.domain.journal.ExhibitJournalRepository
 import com.expiryoracle.app.domain.localization.LocaleController
 import com.expiryoracle.app.domain.result.ScanSessionHolder
@@ -67,6 +68,10 @@ class AppContainer(context: Context) {
 
     val scanSessionHolder: ScanSessionHolder by lazy {
         ScanSessionHolder()
+    }
+
+    val duelSessionHolder: DuelSessionHolder by lazy {
+        DuelSessionHolder()
     }
 
     // Stage 2 & 3 will add ScannerRepository and AnalysisEngine here.

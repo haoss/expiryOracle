@@ -14,4 +14,6 @@ object OracleRoutes {
     const val PREMIUM = "premium"
     const val JOURNAL = "journal"
     const val APPEAL = "appeal"
+    const val GAMES = "games"
+    const val DUEL = "duel"
 }

@@ -93,6 +93,8 @@ fun ScannerScreen(
     hapticsController: HapticsController,
     soundController: SoundController,
     hasUnstableSignalNotice: () -> Boolean = { false },
+    /** Shown instead of the object pack picker while the scan is a game turn. */
+    turnBanner: String? = null,
     objectPack: ObjectPack,
     packsUnlocked: Boolean,
     onSelectObjectPack: (ObjectPack) -> Unit,
@@ -224,6 +226,7 @@ fun ScannerScreen(
                     onOpenOutdatedImage()
                 },
                 onDismissUnstableNotice = viewModel::dismissUnstableSignalNotice,
+                turnBanner = turnBanner,
                 objectPack = objectPack,
                 packsUnlocked = packsUnlocked,
                 onSelectObjectPack = onSelectObjectPack,
@@ -293,6 +296,7 @@ private fun ActiveCameraContent(
     onShutterClick: () -> Unit,
     onGalleryClick: () -> Unit,
     onDismissUnstableNotice: () -> Unit,
+    turnBanner: String?,
     objectPack: ObjectPack,
     packsUnlocked: Boolean,
     onSelectObjectPack: (ObjectPack) -> Unit,
@@ -426,12 +430,28 @@ private fun ActiveCameraContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            ObjectPackPicker(
-                selected = objectPack,
-                packsUnlocked = packsUnlocked,
-                onSelect = onSelectObjectPack,
-                onLockedClick = onLockedPackClick
-            )
+            if (turnBanner != null) {
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = OracleSurface.copy(alpha = 0.9f),
+                    border = BorderStroke(1.dp, OracleAmber.copy(alpha = 0.8f))
+                ) {
+                    Text(
+                        text = turnBanner,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = OracleAmber,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                    )
+                }
+            } else {
+                ObjectPackPicker(
+                    selected = objectPack,
+                    packsUnlocked = packsUnlocked,
+                    onSelect = onSelectObjectPack,
+                    onLockedClick = onLockedPackClick
+                )
+            }
 
             Text(
                 text = stringResource(R.string.scanner_hint),

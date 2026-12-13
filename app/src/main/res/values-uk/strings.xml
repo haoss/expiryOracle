@@ -149,7 +149,7 @@
     <string name="home_premium">Підтримати проєкт</string>
     <string name="premium_title">Підтримка</string>
     <string name="premium_intro">Подобається Оракул? Підтримайте розробку. На знак подяки відкриються додаткові розважальні функції. Точність вони не підвищують — її немає.</string>
-    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках\n• Журнал рідкісних експонатів\n• Звуки приладу: прогрів, писк і друк\n• Апеляція до оракула на будь-який результат</string>
+    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках\n• Журнал рідкісних експонатів\n• Звуки приладу: прогрів, писк і друк\n• Апеляція до оракула на будь-який результат\n• Ігри оракула: дуель предметів</string>
     <string name="premium_one_time">Разовий платіж, без підписки.</string>
     <string name="premium_support">Ви підтримуєте автора з його першим застосунком і надихаєте на серйозніші проєкти.</string>
     <string name="premium_buy">Підтримати за %1$s</string>
@@ -432,4 +432,68 @@
     <string name="appeal_ruling_tea_coffee">Підміну напою визнано суттєвою. Справу передано кавоварці на перегляд.</string>
     <string name="appeal_ruling_drawer_battery">Батарейка дала заряджені свідчення. Суд постановив: триматися бадьоріше.</string>
     <string name="appeal_ruling_drawer_wires">Свідчення заплутані. Свідка розплутують, слухання перенесено на ніколи.</string>
+    <!-- Oracle games and item duel (Premium 3) -->
+    <string name="home_games">Ігри оракула</string>
+    <string name="games_title">Ігри оракула</string>
+    <string name="games_intro">Короткі режими поверх звичайного сканування. Об’єкти обираєте ви, усе інше вигадане.</string>
+    <string name="games_duel_rules">Два предмети, одне випробування, один вердикт. 2 скани, 1–2 гравці.</string>
+    <string name="games_appeal_rules">Суперечка з вердиктом у три кроки. Відкривається кнопкою «Подати апеляцію» на екрані будь-якого звичайного результату.</string>
+    <string name="games_appeal_start">Почати звичайний скан</string>
+    <string name="games_open">Відкрити</string>
+    <string name="games_needs_support">Відкривається за підтримку.</string>
+    <string name="duel_title">Дуель предметів</string>
+    <string name="duel_intro">Оберіть випробування і два предмети. Оракул просканує обидва й назве переможця. Можлива нічия.</string>
+    <string name="duel_locked">Дуель відкривається за підтримку. Правила можна прочитати й до покупки.</string>
+    <string name="duel_choose_challenge">Випробування</string>
+    <string name="duel_challenge_captain">Капітан корабля</string>
+    <string name="duel_rule_captain">Перемагає більший індекс оракульної впевненості.</string>
+    <string name="duel_challenge_tea">Доглядач чайної станції</string>
+    <string name="duel_rule_tea">Перемагає індекс життєвого потенціалу ближчий до 70.</string>
+    <string name="duel_challenge_monday">Охоронець понеділка</string>
+    <string name="duel_rule_monday">Перемагає індекс оракульної впевненості ближчий до 55.</string>
+    <string name="duel_names">Імена (необов’язково)</string>
+    <string name="duel_item_a">Предмет A</string>
+    <string name="duel_item_b">Предмет Б</string>
+    <string name="duel_start">Почати</string>
+    <string name="duel_turn">Хід %1$d з %2$d</string>
+    <string name="duel_turn_first">Наведіть коло на учасника «%1$s» і зробіть знімок.</string>
+    <string name="duel_turn_second">Перший хід прийнято. Передайте телефон або приготуйте другий предмет: «%1$s». Обидва індекси відкриються після цього скану.</string>
+    <string name="duel_scan_item">Сканувати: %1$s</string>
+    <string name="duel_scanner_banner">Дуель · Предмет %1$d з %2$d: %3$s</string>
+    <string name="duel_exit">Вийти з дуелі</string>
+    <string name="duel_exit_title">Вийти з дуелі?</string>
+    <string name="duel_exit_message">Незавершений раунд буде скинуто.</string>
+    <string name="duel_verdict_header">ВЕРДИКТ ДУЕЛІ</string>
+    <string name="duel_index_confidence">Індекс оракульної впевненості</string>
+    <string name="duel_index_potential">Індекс життєвого потенціалу</string>
+    <string name="duel_compared_target">%1$s, ціль %2$d</string>
+    <string name="duel_score_line">%1$s: %2$d</string>
+    <string name="duel_winner">Переможець: %1$s</string>
+    <string name="duel_draw">Нічия</string>
+    <string name="duel_draw_captain">Два капітани на одному містку. Корабель поки йде сам.</string>
+    <string name="duel_draw_tea">Обидва доглядачі однаково уважні. Чайник зніяковів.</string>
+    <string name="duel_draw_monday">Понеділок поділено порівну, кожному по половині ранку.</string>
+    <string name="duel_rematch">Реванш</string>
+    <string name="duel_other_challenge">Інше випробування</string>
+    <string name="duel_to_catalog">До каталогу ігор</string>
+    <string-array name="duel_names">
+        <item>Кухоль</item>
+        <item>Пульт</item>
+        <item>Капець</item>
+        <item>Кактус</item>
+        <item>Чайник</item>
+        <item>Шкарпетка</item>
+    </string-array>
+    <string-array name="duel_win_captain">
+        <item>Капітан корабля: %1$s. Єдиний, хто не перебивав бортовий чайник.</item>
+        <item>Штурвал передано: %1$s. Другому учасникові довірено чайок.</item>
+    </string-array>
+    <string-array name="duel_win_tea">
+        <item>На чайну вахту заступає: %1$s. Заварка під надійною охороною.</item>
+        <item>Найкраще відчуває майже закиплий чайник: %1$s.</item>
+    </string-array>
+    <string-array name="duel_win_monday">
+        <item>Охоронець понеділка: %1$s. Вітати не заведено.</item>
+        <item>Понеділок довірено: %1$s. Будильник повідомлено.</item>
+    </string-array>
 </resources>

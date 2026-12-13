@@ -1,15 +1,22 @@
 package com.expiryoracle.app.presentation.home
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,6 +34,7 @@ import com.expiryoracle.app.presentation.components.DiagnosticGridBackground
 import com.expiryoracle.app.presentation.components.DiagnosticOutlinedButton
 import com.expiryoracle.app.presentation.components.DiagnosticPanel
 import com.expiryoracle.app.presentation.components.DiagnosticPrimaryButton
+import com.expiryoracle.app.presentation.theme.OracleAmber
 import com.expiryoracle.app.presentation.theme.OracleSurfaceElevated
 import com.expiryoracle.app.presentation.theme.OracleTeal
 import com.expiryoracle.app.presentation.theme.OracleTextPrimary
@@ -39,7 +47,8 @@ fun HomeScreen(
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
     onOpenPremium: () -> Unit,
-    onOpenJournal: () -> Unit
+    onOpenJournal: () -> Unit,
+    onOpenGames: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -89,13 +98,13 @@ fun HomeScreen(
             )
 
             DiagnosticOutlinedButton(
-                text = stringResource(R.string.home_journal),
-                onClick = onOpenJournal
+                text = stringResource(R.string.home_games),
+                onClick = onOpenGames
             )
 
             DiagnosticOutlinedButton(
-                text = stringResource(R.string.home_premium),
-                onClick = onOpenPremium
+                text = stringResource(R.string.home_journal),
+                onClick = onOpenJournal
             )
 
             DiagnosticOutlinedButton(
@@ -107,6 +116,10 @@ fun HomeScreen(
                 text = stringResource(R.string.home_about_privacy),
                 onClick = onOpenAbout
             )
+
+            Spacer(modifier = Modifier.height(4.dp))
+
+            SupportButton(onClick = onOpenPremium)
         }
 
         if (uiState.showDisclaimerDialog) {
@@ -143,5 +156,28 @@ fun HomeScreen(
                 }
             )
         }
+    }
+}
+
+/** "Support the project": last on Home and set apart in amber. */
+@Composable
+private fun SupportButton(onClick: () -> Unit) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 52.dp),
+        shape = RoundedCornerShape(10.dp),
+        border = BorderStroke(1.5.dp, OracleAmber),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = OracleAmber.copy(alpha = 0.12f),
+            contentColor = OracleAmber
+        ),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp)
+    ) {
+        Text(
+            text = stringResource(R.string.home_premium),
+            style = MaterialTheme.typography.labelLarge
+        )
     }
 }
