@@ -64,6 +64,14 @@ fun PremiumScreen(
                 )
             }
 
+            DiagnosticPanel {
+                Text(
+                    text = stringResource(R.string.premium_support),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = OracleTeal
+                )
+            }
+
             val message = when {
                 state.status == PremiumStatus.OWNED -> R.string.premium_owned
                 state.status == PremiumStatus.PENDING -> R.string.premium_pending

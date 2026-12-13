@@ -151,6 +151,7 @@
     <string name="premium_intro">Відкриває додатковий розважальний контент. Точність не підвищує — її немає.</string>
     <string name="premium_features">• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для котів, чайників, офісних стільців та не тільки</string>
     <string name="premium_one_time">Разова покупка, без підписки.</string>
+    <string name="premium_support">Ви підтримуєте автора з його першим застосунком і надихаєте на серйозніші проєкти.</string>
     <string name="premium_buy">Купити за %1$s</string>
     <string name="premium_restore">Відновити покупки</string>
     <string name="premium_owned">Premium відкрито. Дякуємо!</string>

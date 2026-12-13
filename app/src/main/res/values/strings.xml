@@ -151,6 +151,7 @@
     <string name="premium_intro">Opens extra entertainment content. It does not improve accuracy, because there is none.</string>
     <string name="premium_features">• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for cats, kettles, office chairs and more</string>
     <string name="premium_one_time">One-time purchase, no subscription.</string>
+    <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Buy for %1$s</string>
     <string name="premium_restore">Restore purchases</string>
     <string name="premium_owned">Premium is unlocked. Thank you!</string>
