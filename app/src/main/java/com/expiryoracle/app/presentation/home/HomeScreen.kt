@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.expiryoracle.app.BuildConfig
 import com.expiryoracle.app.R
 import com.expiryoracle.app.presentation.components.DiagnosticBadge
 import com.expiryoracle.app.presentation.components.DiagnosticGridBackground
@@ -50,7 +51,7 @@ fun HomeScreen(
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            DiagnosticBadge(text = stringResource(R.string.module_badge))
+            DiagnosticBadge(text = stringResource(R.string.module_badge, BuildConfig.VERSION_NAME))
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(

@@ -56,6 +56,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.expiryoracle.app.BuildConfig
 import com.expiryoracle.app.R
 import com.expiryoracle.app.core.haptics.HapticsController
 import com.expiryoracle.app.presentation.components.DiagnosticBadge
@@ -149,7 +150,7 @@ fun AnalysisScreen(
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            DiagnosticBadge(text = stringResource(R.string.module_badge))
+            DiagnosticBadge(text = stringResource(R.string.module_badge, BuildConfig.VERSION_NAME))
 
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
