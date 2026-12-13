@@ -24,6 +24,19 @@ class ScanSessionHolderTest {
     }
 
     @Test
+    fun selectedPackIsStampedOnResultWithoutTouchingIndices() {
+        val holder = ScanSessionHolder()
+        val result = ScanResult(oracleConfidenceIndex = 71, lifePotentialIndex = 82, jokeVariantIndex = 4)
+
+        holder.selectObjectPack(ObjectPack.CAT)
+        holder.setResult(result)
+
+        assertEquals(result.copy(objectPack = ObjectPack.CAT), holder.activeResult.value)
+        holder.clearResult()
+        assertEquals(ObjectPack.CAT, holder.objectPack.value)
+    }
+
+    @Test
     fun unstableSignalNoticeIsConsumedOnce() {
         val holder = ScanSessionHolder()
         holder.flagUnstableSignal()

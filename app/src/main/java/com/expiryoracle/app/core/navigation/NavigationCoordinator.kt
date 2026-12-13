@@ -2,6 +2,7 @@ package com.expiryoracle.app.core.navigation
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringArrayResource
@@ -14,7 +15,9 @@ import androidx.navigation.compose.rememberNavController
 import com.expiryoracle.app.R
 import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
+import com.expiryoracle.app.domain.entitlement.FeatureId
 import com.expiryoracle.app.domain.entitlement.PremiumStatus
+import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
@@ -66,7 +69,23 @@ fun NavigationCoordinator(
                 }
             }
             val scannerViewModel: ScannerViewModel = viewModel(factory = factory)
+            val objectPack by appContainer.scanSessionHolder.objectPack.collectAsStateWithLifecycle()
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val packsUnlocked = remember(premium) {
+                appContainer.entitlementRepository
+                    .isFeatureAvailable(FeatureId.PREMIUM_RESULT_COLLECTION_OBJECTS)
+            }
+            // Access can be revoked (refund) while a paid pack is selected.
+            LaunchedEffect(objectPack, packsUnlocked) {
+                if (!objectPack.isFree && !packsUnlocked) {
+                    appContainer.scanSessionHolder.selectObjectPack(ObjectPack.NONE)
+                }
+            }
             ScannerScreen(
+                objectPack = objectPack,
+                packsUnlocked = packsUnlocked,
+                onSelectObjectPack = appContainer.scanSessionHolder::selectObjectPack,
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 viewModel = scannerViewModel,
                 cameraController = appContainer.cameraController,
                 hapticsController = appContainer.hapticsController,

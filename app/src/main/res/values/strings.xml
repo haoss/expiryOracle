@@ -146,16 +146,16 @@
     <string name="about_privacy_body">• No internet permission — 100% offline.\n• Photos are processed strictly in RAM and discarded immediately.\n• Nothing is saved to your gallery or sent to any server.</string>
 
     <!-- Premium -->
-    <string name="home_premium">Premium</string>
-    <string name="premium_title">Premium</string>
-    <string name="premium_intro">Opens extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for cats, kettles, office chairs and more</string>
-    <string name="premium_one_time">One-time purchase, no subscription.</string>
+    <string name="home_premium">Support the project</string>
+    <string name="premium_title">Support</string>
+    <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote</string>
+    <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
-    <string name="premium_buy">Buy for %1$s</string>
+    <string name="premium_buy">Support for %1$s</string>
     <string name="premium_restore">Restore purchases</string>
-    <string name="premium_owned">Premium is unlocked. Thank you!</string>
-    <string name="premium_pending">Payment is being processed. Premium unlocks once it is confirmed.</string>
+    <string name="premium_owned">Thank you for your support! All extras are unlocked.</string>
+    <string name="premium_pending">Payment is being processed. The extras unlock once it is confirmed.</string>
     <string name="premium_unavailable">The store is unavailable right now. Free scanning works as usual.</string>
     <string name="premium_nothing_to_restore">No previous purchase found.</string>
 
@@ -170,7 +170,7 @@
     <string name="certificate_signature">Chief Oracle</string>
     <string name="certificate_seal">VALID\nNOWHERE</string>
     <string name="certificate_sample">SAMPLE</string>
-    <string name="certificate_unlock">Unlock in Premium</string>
+    <string name="certificate_unlock">Unlock by supporting</string>
 
     <!-- Label card -->
     <string name="card_type_label">Label</string>
@@ -245,5 +245,116 @@
         <item>Friday arrives twice in a row</item>
         <item>the universe updates its terms</item>
         <item>someone reads the manual to the end</item>
+    </string-array>
+
+    <!-- Object packs -->
+    <string name="object_pack_chip">Scanning: %1$s</string>
+    <string name="object_pack_title">What are we scanning?</string>
+    <string name="object_pack_close">Close</string>
+    <string name="object_pack_none">Not specified</string>
+    <string name="object_pack_cat">Cat</string>
+    <string name="object_pack_kettle">Kettle</string>
+    <string name="object_pack_chair">Office chair</string>
+    <string name="object_pack_sandwich">Sandwich</string>
+    <string name="object_pack_remote">TV remote</string>
+    <string-array name="pack_cat_explanations">
+        <item>The optics detected a sustained refusal to take the scan seriously.</item>
+        <item>Whisker geometry indicates an urgent interest in a cardboard box.</item>
+        <item>The signal was interrupted by a tail with its own agenda.</item>
+        <item>A high density of silent judgement was recorded in the circle.</item>
+        <item>The sensors found traces of a glass recently pushed off a table.</item>
+        <item>Purr resonance exceeds the calibration of this device.</item>
+        <item>The subject stared at an empty corner throughout the analysis.</item>
+        <item>Fur interference made the lens slightly fluffy.</item>
+    </string-array>
+    <string-array name="pack_cat_conclusions">
+        <item>The subject approves nothing and will be sitting on your report.</item>
+        <item>Recommended: one box, slightly too small.</item>
+        <item>The tail has been appointed acting supervisor.</item>
+        <item>Apologise. It does not matter for what.</item>
+        <item>Gravity has been verified. Again.</item>
+        <item>Stop scanning and continue petting.</item>
+        <item>The corner is now under investigation.</item>
+        <item>Everything you own is also scheduled to become fluffy.</item>
+    </string-array>
+    <string-array name="pack_kettle_explanations">
+        <item>The optics registered a complex relationship with boiling.</item>
+        <item>Limescale patterns form an ancient and unreadable prophecy.</item>
+        <item>The handle reports considerable self-importance.</item>
+        <item>A faint whistle was detected, probably in the subject’s imagination.</item>
+        <item>Thermal intuition suggests somebody forgot the tea again.</item>
+        <item>The spout points towards unexplored adventures.</item>
+        <item>The lid keeps secrets with unusual dedication.</item>
+        <item>Reflective surfaces show a suspiciously calm appliance.</item>
+    </string-array>
+    <string-array name="pack_kettle_conclusions">
+        <item>This kettle has seen things. Mostly steam.</item>
+        <item>Descale it and pretend the prophecy came true.</item>
+        <item>Address it as Senior Water Officer.</item>
+        <item>The kettle has an opinion and will share it at full volume.</item>
+        <item>Return to the kitchen. You know why.</item>
+        <item>Follow it, as far as the nearest mug.</item>
+        <item>Do not interrogate. Offer a biscuit.</item>
+        <item>It is calm because it knows you will switch it on twice.</item>
+    </string-array>
+    <string-array name="pack_chair_explanations">
+        <item>The optics detected long exposure to meetings.</item>
+        <item>Wheel alignment indicates a secret wish to travel.</item>
+        <item>The backrest remembers every dramatic sigh.</item>
+        <item>The height lever shows signs of mood swings.</item>
+        <item>Crumb analysis reveals a rich and complicated past.</item>
+        <item>The armrests report being leaned on emotionally.</item>
+        <item>A squeak was predicted by the quantum module.</item>
+        <item>The seat cushion has accumulated managerial experience.</item>
+    </string-array>
+    <string-array name="pack_chair_conclusions">
+        <item>This chair deserves a formal thank-you.</item>
+        <item>Let it roll to the window once a day.</item>
+        <item>Sigh with more originality.</item>
+        <item>Negotiate before adjusting.</item>
+        <item>The past should be vacuumed.</item>
+        <item>Offer them a day off.</item>
+        <item>It will happen during the quietest moment of the call.</item>
+        <item>Promote the chair before it promotes itself.</item>
+    </string-array>
+    <string-array name="pack_sandwich_explanations">
+        <item>The layers were found to be in delicate political balance.</item>
+        <item>The optics detected extreme confidence between two slices of bread.</item>
+        <item>Sauce distribution defies known geometry.</item>
+        <item>The crust is pursuing an independent career.</item>
+        <item>A lettuce leaf is attempting to escape the circle.</item>
+        <item>Structural analysis shows heroic engineering.</item>
+        <item>The filling radiates quiet optimism.</item>
+        <item>The signal carries a strong sense of imminent lunch.</item>
+    </string-array>
+    <string-array name="pack_sandwich_conclusions">
+        <item>Do not remove the cucumber without a referendum.</item>
+        <item>A bold sandwich. History will remember it briefly.</item>
+        <item>Eat over a plate and accept your fate.</item>
+        <item>Wish it well.</item>
+        <item>Act now or lose it forever.</item>
+        <item>One toothpick away from architecture.</item>
+        <item>It believes this is its big day. It is right.</item>
+        <item>The oracle recommends not discussing its future.</item>
+    </string-array>
+    <string-array name="pack_remote_explanations">
+        <item>The optics found a long history of disappearing into sofas.</item>
+        <item>Button wear reveals a passionate relationship with volume.</item>
+        <item>Several buttons have never been pressed by anyone.</item>
+        <item>Battery aura suggests a readiness to work only after being slapped.</item>
+        <item>The infrared eye is pretending not to see the television.</item>
+        <item>Traces of snack were detected near the menu key.</item>
+        <item>The device reports an ambition to control larger things.</item>
+        <item>The signal vanished the moment somebody needed it.</item>
+    </string-array>
+    <string-array name="pack_remote_conclusions">
+        <item>Check under the cushions before blaming anyone.</item>
+        <item>The neighbours already know.</item>
+        <item>Their purpose is best left to future generations.</item>
+        <item>Be gentle. Or at least rhythmic.</item>
+        <item>Point it with more authority.</item>
+        <item>The evidence points to you.</item>
+        <item>Keep it away from the curtains.</item>
+        <item>Behaviour fully consistent with the species.</item>
     </string-array>
 </resources>

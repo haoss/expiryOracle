@@ -48,6 +48,8 @@ import com.expiryoracle.app.presentation.components.DiagnosticOutlinedButton
 import com.expiryoracle.app.presentation.components.DiagnosticPanel
 import com.expiryoracle.app.presentation.components.DiagnosticPrimaryButton
 import com.expiryoracle.app.presentation.components.DiagnosticTopBar
+import com.expiryoracle.app.presentation.components.conclusionsRes
+import com.expiryoracle.app.presentation.components.explanationsRes
 import com.expiryoracle.app.presentation.theme.OracleAmber
 import com.expiryoracle.app.presentation.theme.OracleBackground
 import com.expiryoracle.app.presentation.theme.OracleSurfaceElevated
@@ -92,11 +94,11 @@ fun ResultScreen(
     val labelSeed = rememberSaveable { Random.nextInt() }
     val isSampleOnly = cardType != ResultCardType.REPORT && !premiumUnlocked
 
-    val explanations = stringArrayResource(R.array.result_explanations)
-    val conclusions = stringArrayResource(R.array.result_conclusions)
-    val safeIndex = activeResult.jokeVariantIndex.coerceIn(
-        0,
-        minOf(explanations.lastIndex, conclusions.lastIndex).coerceAtLeast(0)
+    val explanations = stringArrayResource(activeResult.objectPack.explanationsRes)
+    val conclusions = stringArrayResource(activeResult.objectPack.conclusionsRes)
+    // Object packs are shorter than the general list, so wrap the index.
+    val safeIndex = activeResult.jokeVariantIndex.mod(
+        minOf(explanations.size, conclusions.size).coerceAtLeast(1)
     )
     val explanationText = explanations.getOrElse(safeIndex) { "" }
     val conclusionText = conclusions.getOrElse(safeIndex) { "" }
@@ -172,7 +174,11 @@ fun ResultScreen(
                             isSample = isSampleOnly
                         )
                     } else if (cardType == ResultCardType.LABEL) {
-                        LabelCard(seed = labelSeed, isSample = isSampleOnly)
+                        LabelCard(
+                            seed = labelSeed,
+                            objectPack = activeResult.objectPack,
+                            isSample = isSampleOnly
+                        )
                     } else {
                         DiagnosticBadge(text = stringResource(R.string.result_module_header))
 

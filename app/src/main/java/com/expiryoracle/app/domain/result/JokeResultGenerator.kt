@@ -11,7 +11,8 @@ import kotlin.math.roundToInt
 data class ScanResult(
     val oracleConfidenceIndex: Int,
     val lifePotentialIndex: Int,
-    val jokeVariantIndex: Int
+    val jokeVariantIndex: Int,
+    val objectPack: ObjectPack = ObjectPack.NONE
 )
 
 /**

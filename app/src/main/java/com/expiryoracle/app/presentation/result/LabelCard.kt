@@ -24,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.expiryoracle.app.R
+import com.expiryoracle.app.domain.result.ObjectPack
+import com.expiryoracle.app.presentation.components.nameRes
 import kotlin.random.Random
 
 private val LabelPaper = Color(0xFFF4F1E8)
@@ -33,6 +35,7 @@ private val LabelInk = Color(0xFF15191C)
 @Composable
 fun LabelCard(
     seed: Int,
+    objectPack: ObjectPack,
     isSample: Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -57,7 +60,13 @@ fun LabelCard(
                 color = LabelInk
             )
             Text(
-                text = stringResource(R.string.label_object_unknown),
+                text = stringResource(
+                    if (objectPack == ObjectPack.NONE) {
+                        R.string.label_object_unknown
+                    } else {
+                        objectPack.nameRes
+                    }
+                ),
                 style = MaterialTheme.typography.headlineMedium,
                 color = LabelInk
             )

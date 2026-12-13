@@ -65,6 +65,7 @@ import com.expiryoracle.app.core.camera.CameraController
 import com.expiryoracle.app.core.camera.CameraErrorReason
 import com.expiryoracle.app.core.haptics.HapticsController
 import com.expiryoracle.app.core.permissions.CameraPermissionManager
+import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.domain.scan.CircleGeometry
 import com.expiryoracle.app.domain.scan.ScannerState
 import com.expiryoracle.app.presentation.components.DiagnosticBadge
@@ -89,6 +90,10 @@ fun ScannerScreen(
     cameraController: CameraController,
     hapticsController: HapticsController,
     hasUnstableSignalNotice: () -> Boolean = { false },
+    objectPack: ObjectPack,
+    packsUnlocked: Boolean,
+    onSelectObjectPack: (ObjectPack) -> Unit,
+    onOpenPremium: () -> Unit,
     onBack: () -> Unit,
     onOpenOutdatedImage: () -> Unit,
     onProceedToAnalysis: () -> Unit
@@ -208,6 +213,13 @@ fun ScannerScreen(
                     onOpenOutdatedImage()
                 },
                 onDismissUnstableNotice = viewModel::dismissUnstableSignalNotice,
+                objectPack = objectPack,
+                packsUnlocked = packsUnlocked,
+                onSelectObjectPack = onSelectObjectPack,
+                onLockedPackClick = {
+                    cameraController.unbind()
+                    onOpenPremium()
+                },
                 onBack = handleBack,
                 onCameraReady = viewModel::onCameraReady,
                 onCameraError = viewModel::onCameraError
@@ -270,6 +282,10 @@ private fun ActiveCameraContent(
     onShutterClick: () -> Unit,
     onGalleryClick: () -> Unit,
     onDismissUnstableNotice: () -> Unit,
+    objectPack: ObjectPack,
+    packsUnlocked: Boolean,
+    onSelectObjectPack: (ObjectPack) -> Unit,
+    onLockedPackClick: () -> Unit,
     onBack: () -> Unit,
     onCameraReady: () -> Unit,
     onCameraError: (CameraErrorReason) -> Unit
@@ -399,6 +415,13 @@ private fun ActiveCameraContent(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            ObjectPackPicker(
+                selected = objectPack,
+                packsUnlocked = packsUnlocked,
+                onSelect = onSelectObjectPack,
+                onLockedClick = onLockedPackClick
+            )
+
             Text(
                 text = stringResource(R.string.scanner_hint),
                 style = MaterialTheme.typography.bodyMedium,

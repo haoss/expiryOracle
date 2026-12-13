@@ -15,9 +15,17 @@ class ScanSessionHolder {
     private val _unstableSignalNotice = MutableStateFlow(false)
     val unstableSignalNotice: StateFlow<Boolean> = _unstableSignalNotice.asStateFlow()
 
+    private val _objectPack = MutableStateFlow(ObjectPack.NONE)
+    /** Kept between scans until the user picks another one. */
+    val objectPack: StateFlow<ObjectPack> = _objectPack.asStateFlow()
+
+    fun selectObjectPack(pack: ObjectPack) {
+        _objectPack.value = pack
+    }
+
     fun setResult(result: ScanResult) {
         _unstableSignalNotice.value = false
-        _activeResult.value = result
+        _activeResult.value = result.copy(objectPack = _objectPack.value)
     }
 
     fun flagUnstableSignal() {
