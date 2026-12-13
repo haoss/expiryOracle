@@ -28,6 +28,8 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.expiryoracle.app.R
+import com.expiryoracle.app.domain.settings.LabIdentity
+import com.expiryoracle.app.domain.settings.orDefault
 import com.expiryoracle.app.presentation.theme.OracleAmber
 import com.expiryoracle.app.presentation.theme.OracleSurfaceElevated
 import com.expiryoracle.app.presentation.theme.OracleTeal
@@ -48,6 +50,7 @@ fun CertificateCard(
     confidenceText: String,
     potentialText: String,
     conclusionText: String,
+    lab: LabIdentity,
     isSample: Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -103,11 +106,20 @@ fun CertificateCard(
                 ) {
                     Column(modifier = Modifier.align(Alignment.CenterVertically)) {
                         Text(
-                            text = stringResource(R.string.certificate_signature),
+                            text = lab.operatorTitle.orDefault(
+                                stringResource(R.string.certificate_signature)
+                            ),
                             style = MaterialTheme.typography.bodyLarge,
                             fontStyle = FontStyle.Italic,
                             color = OracleTextPrimary
                         )
+                        if (lab.name.isNotBlank()) {
+                            Text(
+                                text = lab.name.trim(),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = OracleTeal
+                            )
+                        }
                         Text(
                             text = stringResource(R.string.certificate_issued, issuedOn),
                             style = MaterialTheme.typography.labelSmall,

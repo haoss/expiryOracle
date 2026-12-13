@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.expiryoracle.app.domain.settings.AppLanguage
+import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.domain.settings.SettingsRepository
 import com.expiryoracle.app.domain.settings.UserSettings
 import java.io.IOException
@@ -21,7 +22,8 @@ private val Context.settingsDataStore: DataStore<Preferences> by preferencesData
 )
 
 /**
- * Persists only non-sensitive UI preferences (disclaimer acknowledgment, language, haptics).
+ * Persists only UI preferences (disclaimer acknowledgment, language, haptics) and the
+ * laboratory name and title the user types for Premium cards. Stays on the device.
  * Never stores camera frames, scan parameters, or diagnostic results.
  */
 class DataStoreSettingsRepository(
@@ -32,6 +34,8 @@ class DataStoreSettingsRepository(
         val DISCLAIMER_ACCEPTED = booleanPreferencesKey("disclaimer_accepted")
         val LANGUAGE_TAG = stringPreferencesKey("language_tag")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
+        val LAB_NAME = stringPreferencesKey("lab_name")
+        val OPERATOR_TITLE = stringPreferencesKey("operator_title")
     }
 
     override val settingsFlow: Flow<UserSettings> = context.settingsDataStore.data
@@ -46,7 +50,11 @@ class DataStoreSettingsRepository(
             UserSettings(
                 disclaimerAccepted = prefs[Keys.DISCLAIMER_ACCEPTED] ?: false,
                 language = AppLanguage.fromTag(prefs[Keys.LANGUAGE_TAG]),
-                hapticsEnabled = prefs[Keys.HAPTICS_ENABLED] ?: true
+                hapticsEnabled = prefs[Keys.HAPTICS_ENABLED] ?: true,
+                lab = LabIdentity(
+                    name = prefs[Keys.LAB_NAME].orEmpty(),
+                    operatorTitle = prefs[Keys.OPERATOR_TITLE].orEmpty()
+                )
             )
         }
 
@@ -65,6 +73,18 @@ class DataStoreSettingsRepository(
     override suspend fun setHapticsEnabled(enabled: Boolean) {
         context.settingsDataStore.edit { prefs ->
             prefs[Keys.HAPTICS_ENABLED] = enabled
+        }
+    }
+
+    override suspend fun setLabName(name: String) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.LAB_NAME] = LabIdentity.clean(name)
+        }
+    }
+
+    override suspend fun setOperatorTitle(title: String) {
+        context.settingsDataStore.edit { prefs ->
+            prefs[Keys.OPERATOR_TITLE] = LabIdentity.clean(title)
         }
     }
 }

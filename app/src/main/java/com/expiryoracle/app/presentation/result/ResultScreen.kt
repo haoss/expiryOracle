@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.expiryoracle.app.R
 import com.expiryoracle.app.domain.result.ScanResult
+import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.presentation.components.DiagnosticBadge
 import com.expiryoracle.app.presentation.components.DiagnosticGridBackground
 import com.expiryoracle.app.presentation.components.DiagnosticOutlinedButton
@@ -66,6 +67,8 @@ fun ResultScreen(
     scanResult: ScanResult?,
     /** Card types the user may share; the rest are shown as samples. */
     unlockedCards: Set<ResultCardType>,
+    /** Custom laboratory; blank when the user has not set one or lacks access. */
+    lab: LabIdentity,
     onOpenPremium: () -> Unit,
     onScanAgain: () -> Unit,
     onBackHome: () -> Unit
@@ -172,12 +175,14 @@ fun ResultScreen(
                             confidenceText = confidenceValueText,
                             potentialText = potentialIndexText,
                             conclusionText = conclusionText,
+                            lab = lab,
                             isSample = isSampleOnly
                         )
                     } else if (cardType == ResultCardType.LABEL) {
                         LabelCard(
                             seed = labelSeed,
                             objectPack = activeResult.objectPack,
+                            lab = lab,
                             isSample = isSampleOnly
                         )
                     } else {

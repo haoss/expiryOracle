@@ -149,7 +149,7 @@
     <string name="home_premium">Support the project</string>
     <string name="premium_title">Support</string>
     <string name="premium_intro">Enjoying the Oracle? Support its development. As a thank-you you get extra entertainment content. It does not improve accuracy, because there is none.</string>
-    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote</string>
+    <string name="premium_features">As a thank-you:\n• Certificate of Fitness card\n• “Best before” label card\n• Verdict packs for a cat, an office chair, a sandwich and a TV remote\n• Your own laboratory name and title on the cards</string>
     <string name="premium_one_time">One-time payment, no subscription.</string>
     <string name="premium_support">You are supporting the author and this first app, and inspiring more serious projects to come.</string>
     <string name="premium_buy">Support for %1$s</string>
@@ -357,4 +357,16 @@
         <item>Keep it away from the curtains.</item>
         <item>Behaviour fully consistent with the species.</item>
     </string-array>
+
+    <!-- Custom laboratory -->
+    <string name="settings_lab_section">Your laboratory</string>
+    <string name="settings_lab_subtitle">Shown on the certificate and the label, including shared images. Stored only on this device.</string>
+    <string name="settings_lab_locked">Put your own laboratory and title on the certificate and the label.</string>
+    <string name="settings_lab_name">Laboratory name</string>
+    <string name="settings_lab_name_hint">Institute of Kitchen Anomalies</string>
+    <string name="settings_lab_title">Operator title</string>
+    <string name="settings_lab_title_hint">Senior Kettle Warden</string>
+    <string name="settings_lab_save">Save</string>
+    <string name="settings_lab_saved">Saved ✓</string>
+    <string name="label_header_custom">PRODUCT OF %1$s // NOT FOR CONSUMPTION</string>
 </resources>

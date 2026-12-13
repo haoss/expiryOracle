@@ -20,10 +20,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.expiryoracle.app.R
+import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.presentation.components.nameRes
 import kotlin.random.Random
@@ -36,6 +38,7 @@ private val LabelInk = Color(0xFF15191C)
 fun LabelCard(
     seed: Int,
     objectPack: ObjectPack,
+    lab: LabIdentity,
     isSample: Boolean,
     modifier: Modifier = Modifier
 ) {
@@ -54,8 +57,13 @@ fun LabelCard(
                 .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            val locale = LocalConfiguration.current.locales[0]
             Text(
-                text = stringResource(R.string.label_header),
+                text = if (lab.name.isBlank()) {
+                    stringResource(R.string.label_header)
+                } else {
+                    stringResource(R.string.label_header_custom, lab.name.trim().uppercase(locale))
+                },
                 style = MaterialTheme.typography.labelSmall,
                 color = LabelInk
             )

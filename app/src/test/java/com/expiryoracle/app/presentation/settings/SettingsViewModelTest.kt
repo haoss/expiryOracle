@@ -3,11 +3,13 @@ package com.expiryoracle.app.presentation.settings
 import com.expiryoracle.app.core.haptics.HapticsAvailability
 import com.expiryoracle.app.domain.localization.LocaleController
 import com.expiryoracle.app.domain.settings.AppLanguage
+import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.domain.settings.UserSettings
 import com.expiryoracle.app.testutil.FakeSettingsRepository
 import com.expiryoracle.app.testutil.MainDispatcherRule
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -128,5 +130,31 @@ class SettingsViewModelTest {
         backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect() }
 
         assertEquals(AppLanguage.RUSSIAN, viewModel.uiState.value.selectedLanguage)
+    }
+
+    @Test
+    fun labFieldsAreStoredOnlyAfterSave() = runTest {
+        val repository = FakeSettingsRepository(
+            UserSettings(lab = LabIdentity(name = "Old Lab", operatorTitle = ""))
+        )
+        val viewModel = SettingsViewModel(
+            settingsRepository = repository,
+            localeController = RecordingLocaleController(mutableListOf()),
+            hapticsAvailability = FakeHapticsAvailability(true)
+        )
+        assertEquals("Old Lab", viewModel.labDraft.value.name)
+        assertFalse(viewModel.labDraft.value.hasChanges)
+
+        viewModel.onLabNameChanged("New Lab")
+        viewModel.onOperatorTitleChanged("Kettle Warden")
+        assertTrue(viewModel.labDraft.value.hasChanges)
+        assertEquals("Old Lab", repository.settingsFlow.first().lab.name)
+
+        viewModel.onSaveLab()
+        assertFalse(viewModel.labDraft.value.hasChanges)
+        assertEquals(
+            LabIdentity(name = "New Lab", operatorTitle = "Kettle Warden"),
+            repository.settingsFlow.first().lab
+        )
     }
 }

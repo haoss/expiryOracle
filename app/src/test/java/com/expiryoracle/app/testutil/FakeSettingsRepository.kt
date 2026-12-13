@@ -1,6 +1,7 @@
 package com.expiryoracle.app.testutil
 
 import com.expiryoracle.app.domain.settings.AppLanguage
+import com.expiryoracle.app.domain.settings.LabIdentity
 import com.expiryoracle.app.domain.settings.SettingsRepository
 import com.expiryoracle.app.domain.settings.UserSettings
 import kotlinx.coroutines.flow.Flow
@@ -24,5 +25,13 @@ class FakeSettingsRepository(
 
     override suspend fun setHapticsEnabled(enabled: Boolean) {
         state.update { it.copy(hapticsEnabled = enabled) }
+    }
+
+    override suspend fun setLabName(name: String) {
+        state.update { it.copy(lab = it.lab.copy(name = LabIdentity.clean(name))) }
+    }
+
+    override suspend fun setOperatorTitle(title: String) {
+        state.update { it.copy(lab = it.lab.copy(operatorTitle = LabIdentity.clean(title))) }
     }
 }

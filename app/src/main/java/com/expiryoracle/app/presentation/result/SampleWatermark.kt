@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import com.expiryoracle.app.R
 import com.expiryoracle.app.presentation.theme.OracleAmber
 
@@ -19,20 +18,21 @@ import com.expiryoracle.app.presentation.theme.OracleAmber
 @Composable
 fun BoxScope.SampleWatermark() {
     val sample = stringResource(R.string.certificate_sample)
-    // Drawn three times but announced once by TalkBack.
+    // Drawn three times but announced once by TalkBack. The column itself has
+    // no semantics: a full-size node would hide the card text from TalkBack.
     Column(
-        modifier = Modifier
-            .matchParentSize()
-            .clearAndSetSemantics { contentDescription = sample },
+        modifier = Modifier.matchParentSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly
     ) {
-        repeat(3) {
+        repeat(3) { index ->
             Text(
                 text = sample,
                 style = MaterialTheme.typography.displaySmall,
                 color = OracleAmber.copy(alpha = 0.55f),
-                modifier = Modifier.rotate(-24f)
+                modifier = Modifier
+                    .rotate(-24f)
+                    .then(if (index == 0) Modifier else Modifier.clearAndSetSemantics { })
             )
         }
     }

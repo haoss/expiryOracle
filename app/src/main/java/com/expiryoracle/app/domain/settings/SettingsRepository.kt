@@ -17,7 +17,8 @@ enum class AppLanguage(val tag: String) {
 data class UserSettings(
     val disclaimerAccepted: Boolean = false,
     val language: AppLanguage = AppLanguage.ENGLISH,
-    val hapticsEnabled: Boolean = true
+    val hapticsEnabled: Boolean = true,
+    val lab: LabIdentity = LabIdentity()
 )
 
 interface SettingsRepository {
@@ -25,4 +26,6 @@ interface SettingsRepository {
     suspend fun setDisclaimerAccepted(accepted: Boolean)
     suspend fun setLanguage(language: AppLanguage)
     suspend fun setHapticsEnabled(enabled: Boolean)
+    suspend fun setLabName(name: String)
+    suspend fun setOperatorTitle(title: String)
 }

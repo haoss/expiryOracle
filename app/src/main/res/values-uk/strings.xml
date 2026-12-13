@@ -149,7 +149,7 @@
     <string name="home_premium">Підтримати проєкт</string>
     <string name="premium_title">Підтримка</string>
     <string name="premium_intro">Подобається Оракул? Підтримайте розробку. На знак подяки відкриються додаткові розважальні функції. Точність вони не підвищують — її немає.</string>
-    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта</string>
+    <string name="premium_features">На знак подяки:\n• Картка «Свідоцтво про придатність»\n• Картка-етикетка «Придатний до»\n• Набори вердиктів для кота, офісного стільця, бутерброда та пульта\n• Власна лабораторія та посада на картках</string>
     <string name="premium_one_time">Разовий платіж, без підписки.</string>
     <string name="premium_support">Ви підтримуєте автора з його першим застосунком і надихаєте на серйозніші проєкти.</string>
     <string name="premium_buy">Підтримати за %1$s</string>
@@ -357,4 +357,16 @@
         <item>Тримайте його подалі від штор.</item>
         <item>Поведінка повністю відповідає виду.</item>
     </string-array>
+
+    <!-- Custom laboratory -->
+    <string name="settings_lab_section">Власна лабораторія</string>
+    <string name="settings_lab_subtitle">Видно на свідоцтві та етикетці, зокрема на картинці для надсилання. Зберігаються лише на цьому пристрої.</string>
+    <string name="settings_lab_locked">Впишіть свою лабораторію та посаду у свідоцтво й етикетку.</string>
+    <string name="settings_lab_name">Назва лабораторії</string>
+    <string name="settings_lab_name_hint">НДІ кухонних аномалій</string>
+    <string name="settings_lab_title">Посада оператора</string>
+    <string name="settings_lab_title_hint">Старший доглядач чайника</string>
+    <string name="settings_lab_save">Зберегти</string>
+    <string name="settings_lab_saved">Збережено ✓</string>
+    <string name="label_header_custom">ПРОДУКЦІЯ: %1$s // У ЇЖУ НЕ ГОДИТЬСЯ</string>
 </resources>

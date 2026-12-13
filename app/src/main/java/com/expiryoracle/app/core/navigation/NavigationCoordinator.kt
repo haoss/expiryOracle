@@ -17,6 +17,8 @@ import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
 import com.expiryoracle.app.domain.entitlement.FeatureId
 import com.expiryoracle.app.domain.result.ObjectPack
+import com.expiryoracle.app.domain.settings.LabIdentity
+import com.expiryoracle.app.domain.settings.UserSettings
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisViewModel
@@ -151,9 +153,15 @@ fun NavigationCoordinator(
                     }
                 }
             }
+            val settings by appContainer.settingsRepository.settingsFlow
+                .collectAsStateWithLifecycle(initialValue = UserSettings())
+            val labUnlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CUSTOM_LAB)
+            }
             ResultScreen(
                 scanResult = activeResult,
                 unlockedCards = unlockedCards,
+                lab = if (labUnlocked) settings.lab else LabIdentity(),
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onScanAgain = {
                     appContainer.scanSessionHolder.clearResult()
@@ -179,8 +187,14 @@ fun NavigationCoordinator(
                 }
             }
             val settingsViewModel: SettingsViewModel = viewModel(factory = factory)
+            val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
+            val labUnlocked = remember(premium) {
+                appContainer.entitlementRepository.isFeatureAvailable(FeatureId.PREMIUM_CUSTOM_LAB)
+            }
             SettingsScreen(
                 viewModel = settingsViewModel,
+                labUnlocked = labUnlocked,
+                onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onBack = { navController.popBackStack() },
                 onSessionReset = {
                     appContainer.scanSessionHolder.clearResult()

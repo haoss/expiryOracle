@@ -149,7 +149,7 @@
     <string name="home_premium">Поддержать проект</string>
     <string name="premium_title">Поддержка</string>
     <string name="premium_intro">Нравится Оракул? Поддержите разработку. В благодарность откроются дополнительные развлекательные функции. Точность они не повышают — её нет.</string>
-    <string name="premium_features">В благодарность:\n• Карточка «Свидетельство о годности»\n• Карточка-этикетка «Годен до»\n• Наборы вердиктов для кота, офисного стула, бутерброда и пульта</string>
+    <string name="premium_features">В благодарность:\n• Карточка «Свидетельство о годности»\n• Карточка-этикетка «Годен до»\n• Наборы вердиктов для кота, офисного стула, бутерброда и пульта\n• Своя лаборатория и должность на карточках</string>
     <string name="premium_one_time">Разовый платёж, без подписки.</string>
     <string name="premium_support">Вы поддерживаете автора с его первым приложением и вдохновляете на более серьёзные проекты.</string>
     <string name="premium_buy">Поддержать за %1$s</string>
@@ -357,4 +357,16 @@
         <item>Держите его подальше от штор.</item>
         <item>Поведение полностью соответствует виду.</item>
     </string-array>
+
+    <!-- Custom laboratory -->
+    <string name="settings_lab_section">Своя лаборатория</string>
+    <string name="settings_lab_subtitle">Видны на свидетельстве и этикетке, в том числе в картинке для отправки. Хранятся только на этом устройстве.</string>
+    <string name="settings_lab_locked">Впишите свою лабораторию и должность в свидетельство и этикетку.</string>
+    <string name="settings_lab_name">Название лаборатории</string>
+    <string name="settings_lab_name_hint">НИИ кухонных аномалий</string>
+    <string name="settings_lab_title">Должность оператора</string>
+    <string name="settings_lab_title_hint">Старший смотритель чайника</string>
+    <string name="settings_lab_save">Сохранить</string>
+    <string name="settings_lab_saved">Сохранено ✓</string>
+    <string name="label_header_custom">ПРОДУКЦИЯ: %1$s // В ПИЩУ НЕ ГОДИТСЯ</string>
 </resources>
