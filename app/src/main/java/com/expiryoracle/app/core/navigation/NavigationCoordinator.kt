@@ -16,7 +16,6 @@ import com.expiryoracle.app.R
 import com.expiryoracle.app.core.di.AppContainer
 import com.expiryoracle.app.core.di.ViewModelFactory
 import com.expiryoracle.app.domain.entitlement.FeatureId
-import com.expiryoracle.app.domain.entitlement.PremiumStatus
 import com.expiryoracle.app.domain.result.ObjectPack
 import com.expiryoracle.app.presentation.about.AboutScreen
 import com.expiryoracle.app.presentation.analysis.AnalysisScreen
@@ -25,6 +24,7 @@ import com.expiryoracle.app.presentation.home.HomeScreen
 import com.expiryoracle.app.presentation.home.HomeViewModel
 import com.expiryoracle.app.presentation.outdatedimage.OutdatedImageScreen
 import com.expiryoracle.app.presentation.premium.PremiumScreen
+import com.expiryoracle.app.presentation.result.ResultCardType
 import com.expiryoracle.app.presentation.result.ResultScreen
 import com.expiryoracle.app.presentation.scanner.ScannerScreen
 import com.expiryoracle.app.presentation.scanner.ScannerViewModel
@@ -139,10 +139,21 @@ fun NavigationCoordinator(
             val activeResult by appContainer.scanSessionHolder.activeResult.collectAsStateWithLifecycle()
             // Collected so the screen updates as soon as a purchase completes.
             val premium by appContainer.entitlementRepository.premium.collectAsStateWithLifecycle()
-            val premiumUnlocked = premium.status == PremiumStatus.OWNED
+            val unlockedCards = remember(premium) {
+                buildSet {
+                    add(ResultCardType.REPORT)
+                    val entitlements = appContainer.entitlementRepository
+                    if (entitlements.isFeatureAvailable(FeatureId.PREMIUM_CARD_CERTIFICATE)) {
+                        add(ResultCardType.CERTIFICATE)
+                    }
+                    if (entitlements.isFeatureAvailable(FeatureId.PREMIUM_CARD_LABEL)) {
+                        add(ResultCardType.LABEL)
+                    }
+                }
+            }
             ResultScreen(
                 scanResult = activeResult,
-                premiumUnlocked = premiumUnlocked,
+                unlockedCards = unlockedCards,
                 onOpenPremium = { navController.navigate(OracleRoutes.PREMIUM) },
                 onScanAgain = {
                     appContainer.scanSessionHolder.clearResult()

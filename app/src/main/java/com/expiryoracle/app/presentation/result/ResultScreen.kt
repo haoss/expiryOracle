@@ -64,7 +64,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun ResultScreen(
     scanResult: ScanResult?,
-    premiumUnlocked: Boolean,
+    /** Card types the user may share; the rest are shown as samples. */
+    unlockedCards: Set<ResultCardType>,
     onOpenPremium: () -> Unit,
     onScanAgain: () -> Unit,
     onBackHome: () -> Unit
@@ -92,7 +93,7 @@ fun ResultScreen(
     var cardType by rememberSaveable { mutableStateOf(ResultCardType.REPORT) }
     val certificateNumber = rememberSaveable { newCertificateNumber() }
     val labelSeed = rememberSaveable { Random.nextInt() }
-    val isSampleOnly = cardType != ResultCardType.REPORT && !premiumUnlocked
+    val isSampleOnly = cardType !in unlockedCards
 
     val explanations = stringArrayResource(activeResult.objectPack.explanationsRes)
     val conclusions = stringArrayResource(activeResult.objectPack.conclusionsRes)
