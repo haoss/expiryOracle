@@ -14,16 +14,16 @@ if (googlePlayUrl) {
 const languageKey = 'expiryOracle.language';
 const languageButtons = document.querySelectorAll('[data-lang]');
 const picker = select('.language-picker select');
-let language = 'ru';
+let language = 'en';
 
-// Keep the original Russian strings for switching back, including accessible names.
+// Keep the original English strings for switching back, including accessible names.
 const translated = [];
 for (const [data, attribute] of Object.entries({
   i18n: null, label: 'aria-label', content: 'content', alt: 'alt'
 })) {
   for (const element of document.querySelectorAll('[data-' + data + ']')) {
     const key = element.dataset[data];
-    languages.ru[key] ??= attribute ? element.getAttribute(attribute) : element.textContent;
+    languages.en[key] ??= attribute ? element.getAttribute(attribute) : element.textContent;
     translated.push({ element, key, attribute });
   }
 }
@@ -33,7 +33,7 @@ function setLanguage(code) {
   language = code;
   document.documentElement.lang = code;
   for (const { element, key, attribute } of translated) {
-    const text = languages[code][key] ?? languages.ru[key];
+    const text = languages[code][key] ?? languages.en[key];
     if (attribute) element.setAttribute(attribute, text);
     else element.textContent = text;
   }
@@ -52,7 +52,7 @@ for (const button of languageButtons) {
   button.addEventListener('click', () => chooseLanguage(button.dataset.lang));
 }
 picker.addEventListener('change', () => chooseLanguage(picker.value));
-try { setLanguage(localStorage.getItem(languageKey) || 'ru'); } catch { /* Keep Russian. */ }
+try { setLanguage(localStorage.getItem(languageKey) || 'en'); } catch { /* Keep English. */ }
 
 const menu = select('.menu');
 const nav = select('#nav');
